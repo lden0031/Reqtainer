@@ -123,4 +123,26 @@ def read_declared(requirements: Path | None, pyproject: Path | None,
         declared += read_requirements(requirements, warnings)
     if pyproject is not None:
         declared += read_pyproject(pyproject, warnings)
+    warn_conflicts(declared, warnings)
     return declared
+
+
+def _where(dep: Declared) -> str:
+    return f"{dep.source}:{dep.line}" if dep.line else dep.source
+
+
+def warn_conflicts(declared: list[Declared], warnings: list[str]) -> None:
+    """Warn when one package is declared more than once with different text.
+
+    The first declaration is the one used later (requirements.txt is read
+    before pyproject.toml); this only makes the disagreement visible.
+    """
+    first: dict[str, Declared] = {}
+    for dep in declared:
+        kept = first.setdefault(dep.key, dep)
+        if kept is dep:
+            continue
+        if "".join(kept.requirement.split()) != "".join(dep.requirement.split()):
+            warnings.append(
+                f"{dep.name} is declared differently: {kept.requirement} ({_where(kept)}) "
+                f"vs {dep.requirement} ({_where(dep)}); using {kept.requirement}")
