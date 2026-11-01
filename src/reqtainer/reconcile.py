@@ -42,7 +42,7 @@ def reconcile(scan: ScanResult, declared: list[Declared]) -> Reconciliation:
     seen: set[str] = set()
     for dep in declared:
         if dep.key in seen:
-            continue  # the same package declared twice (e.g. in both files): first wins
+            continue  # declared more than once: the first one is used (declared.py warns if they differ)
         seen.add(dep.key)
         if dep.key in detected:
             result.used.append(dep)
