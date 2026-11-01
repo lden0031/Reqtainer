@@ -2,7 +2,8 @@
 
 import pytest
 
-from reqtainer.declared import parse_requirement, read_pyproject, read_requirements
+from reqtainer.declared import (parse_requirement, read_declared, read_pyproject,
+                                read_requirements)
 from reqtainer.names import normalize
 
 
@@ -70,3 +71,26 @@ def test_invalid_toml_is_a_warning_not_a_crash(tmp_path):
     warnings = []
     assert read_pyproject(path, warnings) == []
     assert "invalid TOML" in warnings[0]
+
+
+def _both_files(tmp_path, req_text, deps):
+    req = tmp_path / "requirements.txt"
+    req.write_text(req_text, encoding="utf-8")
+    pyproject = tmp_path / "pyproject.toml"
+    pyproject.write_text(f'[project]\nname = "x"\ndependencies = {deps}\n', encoding="utf-8")
+    return req, pyproject
+
+
+def test_conflicting_declarations_are_warned(tmp_path):
+    req, pyproject = _both_files(tmp_path, "rich==13.0\n", '["rich>=12"]')
+    warnings = []
+    read_declared(req, pyproject, warnings)
+    assert warnings == ["rich is declared differently: rich==13.0 (requirements.txt:1) "
+                        "vs rich>=12 (pyproject.toml); using rich==13.0"]
+
+
+def test_same_declaration_twice_is_not_warned(tmp_path):
+    req, pyproject = _both_files(tmp_path, "rich >= 13\n", '["rich>=13"]')
+    warnings = []
+    read_declared(req, pyproject, warnings)
+    assert warnings == []
