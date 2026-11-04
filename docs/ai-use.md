@@ -20,3 +20,20 @@ from the owner. Decision is one of Accepted / Modified / Rejected.
 | How it was checked | Deng Lingsha wrote tests/test_visitor.py (21 tests) before the AI code was produced and committed it first (commit deac8a0). The Gemini draft passed all 21 tests on the first run (full suite: 77 passed, 2 skipped). Deng Lingsha reviewed visitor.py line by line against the team's specification and all 21 visitor tests. She confirmed the implementation correctly handles AST traversal at different nesting depths, import records, aliases, relative imports, dynamic import detection, line-number sorting and SyntaxError propagation. She also identified the order-dependent and file-wide import_module recognition as known limitations. No changes were required. |
 | Decision | Accepted |
 | Risk left over | Recognition of directly imported import_module is order-dependent and uses file-wide state rather than function-level scope. Calls through aliases of importlib or import_module, and calls using keyword arguments for the module name, are not recorded (limitations). |
+
+## Entry: AI-assisted activity 1, Discover: survey of existing tools
+
+| Field | Value |
+|---|---|
+| Date | 2026-11-04 |
+| Stage | Discover |
+| Task | List existing tools for Python dependency detection and Dockerfile / container generation, with their inputs, outputs, documented limitations and documentation links |
+| Owner | Deng Lingsha |
+| Checker | Edwin Chuah |
+| Tool | Gemini (Monash). Shared conversation: https://share.gemini.google/PixryccwwbTK |
+| Instruction (summary) | Four prompts in one conversation. (1) Described the workflow problem without naming any tool and requested at least six tools, including their purpose, inputs, outputs, dynamic import detection, README and system package handling, network requirements and documented limitations, using only official documentation links, writing "unsure" rather than guessing, and not inventing options. (2) Requested exact documentation supporting the claims about dynamic imports, README handling and network access, or "not documented" where evidence was unavailable. (3) Requested Dockerfile and container generation tools omitted from the first response. (4) Pointed out that responses 1 and 2 contradicted each other about deptry, and asked for a corrected table and exact documentation URLs for pip-check-reqs, requirements-detector and ImportNinja. |
+| Output (brief) | Gemini proposed six dependency-analysis tools: FawltyDeps, deptry, pipreqs, pip-check-reqs, requirements-detector and ImportNinja. It also proposed three container-related tools: new-dockerfile, pycontainer-build and Cog. After the fourth prompt, Gemini produced a revised comparison table addressing the identified contradictions. [Checker result to be added by Edwin Chuah: how many tools were verified, corrected or rejected.] |
+| How it was checked | [to be written by the checker, Edwin Chuah] |
+| Decision | [to be written by the checker, Edwin Chuah: Accepted / Modified / Rejected, and the final tool list with reasons] |
+| Risk left over | The survey was not exhaustive. Gemini omitted repo2docker and docker init, both of which had already been considered in the team's proposal. [Remaining uncertainty after the check to be added by Edwin Chuah.] |
+| Plan vs actual | The original plan was to use AI during the Discover stage to survey existing tools. In practice, the team first completed the initial comparison through independent research for the proposal. The Gemini survey was subsequently conducted on 4 November 2026 as an additional verification step. It helped identify and correct an earlier assumption about deptry's support for string-based dynamic imports. This finding will be reflected in the evaluation to ensure a fair and accurate comparison. |
