@@ -4,6 +4,53 @@ set -o pipefail
 
 command="${1:-}"
 
+# Helper functions relevant to this script.
+extract_readme_packages() {
+    # Takes in a repo directory and extracts linux packages from the README located at the root.
+    if [ -d "$1" ]; then
+        local readme="${1}/README.md"
+
+        if [ -f "$readme" ]; then
+            # sed is used first to extract lines within code blocks (```).
+            # Then, grep to extract lines with apt install or apt-get install.
+            # sed is used again to remove everything (e.g. sudo apt install) before a package's name.
+            # Then, blackslashes and newlines are removed to flatten the result into a single string, and one space is left between each word.
+            local raw=$(sed -n '/^```/,/^```/p' "$readme" |
+                grep -E 'apt(-get)?[[:space:]]+install' |
+                sed -E 's/.*apt(-get)?[[:space:]]+install[[:space:]]//g' |
+                tr -d '\\\r\n' |
+                tr -s ' ')
+
+            # We'll store a list of packages here.
+            local packages=()
+            # Sometimes what we extracted may also contain flags (e.g. -y), so we'll need to filter those.
+            # We'll look through each word (separated by space) from what we extracted earlier.
+            for p in $raw; do
+                if [[ "$p" =~ ^- ]]; then
+                    continue
+                fi
+                packages+=("$p")
+
+            if [ ${#packages[@]} -gt 0]; then
+                # Remove duplicate packages and output the result.
+                local result_packages=$(echo -n "${packages[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' ')
+                echo -n "$result_packages"
+            else
+                # No packages found.
+                echo -n ""
+            fi
+
+        else
+            # Assumes that no packages are needed.
+            echo "README.md missing from input directory" >& 2
+            echo -n ""
+
+    else
+        echo "extract_readme_packages requires an input directory" >& 2
+        exit 1
+    fi
+}
+
 if [ "$#" -eq 0 ]; then
     # Argument(s) missing.
     echo "Missing command.. Run './reqtainer.sh --help' to see available commands" >& 2
@@ -34,7 +81,7 @@ else
             echo "      Python package dependencies are identified from <repo>."
             echo "  --generate-docker <repo>"
             echo "      Generates a Dockerfile, placing it in <repo>."
-            echo "      Includes installing Linux packages, extracted from a README in the root of <repo>."
+            echo "      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>."
             ;;
         
         *)
