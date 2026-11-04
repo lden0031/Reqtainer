@@ -106,14 +106,3 @@ returning every import in the file (any depth, plus `importlib.import_module`
 and `__import__` calls with a string literal) and letting `SyntaxError`
 propagate. If the file is missing, every command exits 2 with
 `error: import visitor not available`.
-
-```python
-from .records import ImportRecord
-
-def collect_imports(source: str, filename: str) -> list[ImportRecord]: ...
-```
-
-returning every import in the file (any depth, plus `importlib.import_module`
-and `__import__` calls with a string literal) and letting `SyntaxError`
-propagate. Until it exists, every command exits 2 with
-`error: import visitor not available`, and the CLI tests that need it are skipped.
