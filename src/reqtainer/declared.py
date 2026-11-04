@@ -72,12 +72,17 @@ def _logical_lines(raw: str):
         yield start, buffer.strip()
 
 
-def read_requirements(path: Path, warnings: list[str]) -> list[Declared]:
+def read_requirements(path: Path, warnings: list[str],
+                      sources: list[Path] | None = None) -> list[Declared]:
     try:
         raw = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         warnings.append(f"{path.name}: cannot read ({exc})")
         return []
+
+    if sources is not None:
+        sources.append(path)
+
     found: list[Declared] = []
     for number, text in _logical_lines(raw):
         if not text:
@@ -93,7 +98,8 @@ def read_requirements(path: Path, warnings: list[str]) -> list[Declared]:
     return found
 
 
-def read_pyproject(path: Path, warnings: list[str]) -> list[Declared]:
+def read_pyproject(path: Path, warnings: list[str],
+                   sources: list[Path] | None = None) -> list[Declared]:
     try:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeDecodeError) as exc:
@@ -102,6 +108,10 @@ def read_pyproject(path: Path, warnings: list[str]) -> list[Declared]:
     except tomllib.TOMLDecodeError as exc:
         warnings.append(f"{path.name}: invalid TOML, ignored ({exc})")
         return []
+
+    if sources is not None:
+        sources.append(path)
+
     deps = data.get("project", {}).get("dependencies", [])
     if not isinstance(deps, list):
         warnings.append(f"{path.name}: [project].dependencies is not a list, ignored")
@@ -117,12 +127,18 @@ def read_pyproject(path: Path, warnings: list[str]) -> list[Declared]:
 
 
 def read_declared(requirements: Path | None, pyproject: Path | None,
-                  warnings: list[str]) -> list[Declared]:
+                  warnings: list[str],
+                  sources: list[Path] | None = None) -> list[Declared]:
+    """Read both declaration files; add each file actually read to sources.
+
+    A file that cannot be read or is not valid TOML only produces a warning
+    and is not added to sources.
+    """
     declared: list[Declared] = []
     if requirements is not None:
-        declared += read_requirements(requirements, warnings)
+        declared += read_requirements(requirements, warnings, sources)
     if pyproject is not None:
-        declared += read_pyproject(pyproject, warnings)
+        declared += read_pyproject(pyproject, warnings, sources)
     warn_conflicts(declared, warnings)
     return declared
 

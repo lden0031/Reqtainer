@@ -72,6 +72,18 @@ stderr as `warning: ...`; JSON output also lists them under `"warnings"`.
 `scope` is `"test"` for files under `tests/` or `test/`, `test_*.py`,
 `*_test.py` and `conftest.py`; otherwise `"runtime"`.
 
+`declared_sources` lists only the declaration files that were actually read,
+as the paths were given (absolute only if the caller passed absolute paths). A
+file that cannot be read (for example, not UTF-8) or a `pyproject.toml` that
+is not valid TOML is left out and only produces a warning. A file that was read but declares nothing usable is still listed: for example
+a `pyproject.toml` without a `[project]` table, or one whose
+`[project].dependencies` is not a list (this case also gives a warning).
+
+`line` in `used` and `possibly_unused` is the line number in
+`requirements.txt`. For `pyproject.toml` entries it is always `0`, because
+`tomllib` gives no line numbers: treat `0` as "no line number available", not
+as a real line.
+
 ## Scanner rules
 
 * Skipped directories: hidden ones (`.git`, `.venv`, ...), `venv`, `env`,
@@ -83,7 +95,8 @@ stderr as `warning: ...`; JSON output also lists them under `"warnings"`.
 
 ## Import visitor (AI-assisted activity 2)
 
-`src/reqtainer/visitor.py` is not written yet. It must provide
+`src/reqtainer/visitor.py` (drafted by Gemini in activity 2, checked against
+tests written first) provides
 
 ```python
 from .records import ImportRecord
@@ -93,5 +106,5 @@ def collect_imports(source: str, filename: str) -> list[ImportRecord]: ...
 
 returning every import in the file (any depth, plus `importlib.import_module`
 and `__import__` calls with a string literal) and letting `SyntaxError`
-propagate. Until it exists, every command exits 2 with
-`error: import visitor not available`, and the CLI tests that need it are skipped.
+propagate. If the file is missing, every command exits 2 with
+`error: import visitor not available`.

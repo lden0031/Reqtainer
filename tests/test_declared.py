@@ -94,3 +94,28 @@ def test_same_declaration_twice_is_not_warned(tmp_path):
     warnings = []
     read_declared(req, pyproject, warnings)
     assert warnings == []
+
+
+def test_sources_lists_only_files_that_were_read(tmp_path):
+    req, pyproject = _both_files(tmp_path, "rich\n", '["click"]')
+    sources = []
+    read_declared(req, pyproject, [], sources)
+    assert sources == [req, pyproject]
+
+
+def test_unreadable_requirements_is_not_a_source(tmp_path):
+    req, pyproject = _both_files(tmp_path, "", '["click"]')
+    req.write_bytes(b"rich\n\xff\xfe\n")  # not valid UTF-8
+    warnings, sources = [], []
+    read_declared(req, pyproject, warnings, sources)
+    assert sources == [pyproject]
+    assert "cannot read" in warnings[0]
+
+
+def test_invalid_pyproject_is_not_a_source(tmp_path):
+    req, pyproject = _both_files(tmp_path, "rich\n", '["click"]')
+    pyproject.write_text("[project\ndependencies = [", encoding="utf-8")
+    warnings, sources = [], []
+    read_declared(req, pyproject, warnings, sources)
+    assert sources == [req]
+    assert "invalid TOML" in warnings[0]
