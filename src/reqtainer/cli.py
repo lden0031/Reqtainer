@@ -121,8 +121,9 @@ def run(args: argparse.Namespace) -> int:
     warnings = list(scan.warnings)
     req_file = _option_file(args.requirements, repo, "requirements.txt")
     pyproject = _option_file(args.pyproject, repo, "pyproject.toml")
-    declared = read_declared(req_file, pyproject, warnings)
-    sources = [str(p) for p in (req_file, pyproject) if p is not None]
+    read_files: list[Path] = []
+    declared = read_declared(req_file, pyproject, warnings, read_files)
+    sources = [str(p) for p in read_files]
 
     if args.command == "check":
         rec = reconcile(scan, declared)
