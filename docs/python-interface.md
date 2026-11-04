@@ -75,7 +75,9 @@ stderr as `warning: ...`; JSON output also lists them under `"warnings"`.
 `declared_sources` lists only the declaration files that were actually read,
 as the paths were given (absolute only if the caller passed absolute paths). A
 file that cannot be read (for example, not UTF-8) or a `pyproject.toml` that
-is not valid TOML is left out and only produces a warning.
+is not valid TOML is left out and only produces a warning. A file that was read but declares nothing usable is still listed: for example
+a `pyproject.toml` without a `[project]` table, or one whose
+`[project].dependencies` is not a list (this case also gives a warning).
 
 `line` in `used` and `possibly_unused` is the line number in
 `requirements.txt`. For `pyproject.toml` entries it is always `0`, because
