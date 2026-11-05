@@ -3,6 +3,7 @@ set -u
 set -o pipefail
 
 command="${1:-}"
+repo_dir="${2:-}"
 
 # Helper functions relevant to this script.
 extract_readme_packages() {
@@ -197,6 +198,15 @@ else
             echo "  --generate-docker <repo>"
             echo "      Generates a Dockerfile, placing it in <repo>."
             echo "      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>."
+            ;;
+
+        --generate-docker)
+            if [ -d "$repo_dir" ]; then
+                generate_dockerfile "$repo_dir"
+            else
+                echo "Missing repo directory. Try again with './reqtainer.sh --generate_docker <repo>'" >& 2
+                exit 1
+            fi
             ;;
         
         *)
