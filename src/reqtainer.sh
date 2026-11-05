@@ -75,15 +75,15 @@ extract_python_run() {
             local raw_length=$(wc -w <<< "$raw")
             case "$raw_length" in
                 1)
-                    echo "Run command found" >& 2
+                    echo "Python run command found." >& 2
                     echo "$raw"
                     ;;
                 0)
-                    echo "Run command not found" >& 2
+                    echo "Python run command not found." >& 2
                     echo ""
                     ;;
                 *)
-                    echo "Run command is ambiguous" >& 2
+                    echo "Python run command is ambiguous." >& 2
                     echo ""
                     ;;
             esac
@@ -142,6 +142,8 @@ EOF
 
         # Another section to add to the Dockerfile. This is essentially just boilerplate.
         cat << EOF >> "$docker_path"
+WORKDIR /app
+
 COPY requirements.txt .
 
 RUN python -m pip install -r requirements.txt
