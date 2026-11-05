@@ -18,7 +18,7 @@ extract_readme_packages() {
             # Then, blackslashes and newlines are removed to flatten the result into a single string, and one space is left between each word.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'apt(-get)?[[:space:]]+install' |
-                sed -E 's/.*apt(-get)?[[:space:]]+install[[:space:]]+//g' |
+                sed -E 's/.*apt(-get)?[[:space:]]+install//g' |
                 tr -d '\\\r\n' |
                 tr -s ' ')
 
@@ -31,8 +31,9 @@ extract_readme_packages() {
                     continue
                 fi
                 packages+=("$p")
+            done
 
-            if [ ${#packages[@]} -gt 0]; then
+            if [ ${#packages[@]} -gt 0 ]; then
                 # Remove duplicate packages and output the result.
                 local result_packages=$(echo -n "${packages[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' ')
                 echo -n "$result_packages"
@@ -45,6 +46,7 @@ extract_readme_packages() {
             # Assumes that no packages are needed.
             echo "README.md missing from input directory" >& 2
             echo ""
+        fi
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
@@ -90,6 +92,7 @@ extract_python_run() {
             # Absence of README will lead to incomplete Dockerfile.
             echo "README.md missing from input directory" >& 2
             echo ""
+        fi
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
@@ -113,6 +116,7 @@ generate_dockerfile() {
                 echo "Dockerfile creation aborted." >& 2
                 return 0
             fi
+        fi
 
         local linux_packages=$(extract_readme_packages "$1")
         local python_run=$(extract_python_run "$1")
@@ -169,7 +173,7 @@ EOF
 # The main part of the script, which handles commands.
 if [ "$#" -eq 0 ]; then
     # Argument(s) missing.
-    echo "Missing command.. Run './reqtainer.sh --help' to see available commands" >& 2
+    echo "Missing command. Run './reqtainer.sh --help' to see available commands" >& 2
     exit 1
 
 elif [ -z "$command" ] || [ -e "$command" ]; then
