@@ -66,7 +66,7 @@ extract_python_run() {
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'python(3(\.[0-9]+)?)?[[:space:]]+-m' |
                 grep -Ev 'pip install|pytest' |
-                sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m[[:space:]]+//g' |
+                sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m//g' |
                 tr -d '\\\r\n' |
                 tr -s ' ')
 
