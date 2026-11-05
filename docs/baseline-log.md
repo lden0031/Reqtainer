@@ -30,7 +30,7 @@ and the order of commands in it. Tool output is summarised.
 |---|---|---|---|---|
 | 1 | 12:32:49 | `pipreqs . --ignore .venv,tests --savepath /tmp/pipreqs-out.txt` | Warnings show Pillow 13.0.0, pydantic 2.14.2, rich 15.0.0 resolved on PyPI; the saved `pipreqs-out.txt` lists exactly these three | - |
 | 1b | ~12:32 | `deptry . -rt requirements.txt` | `Error: No such option '-r'` | - |
-| 2 | 12:33:08 | `deptry . --requirements-files requirements.txt` | DEP001: `PIL` and `pydantic` imported but not declared; assumed module name for `rich`; no unused packages reported | - |
+| 2 | 12:33:08 | `deptry . --requirements-files requirements.txt` | DEP001: `PIL` and `pydantic` imported but not declared; assumed module name for `rich`; no unused packages reported (deptry compared against `pyproject.toml`, not `requirements.txt`; see Follow-up checks) | - |
 | 3 | ~12:38 | Read README by hand | Python 3.12, `apt-get install file`, run and test commands | - |
 | - | ~12:38 to 12:43:37 | Incident: README pasted into a logging command; the shell tried to run the backquoted words in it and the `script` recording stopped; terminal restarted and recording resumed at 12:41:09. Checked afterwards with `ls -la ~/baseline-run` (no new files; all still timestamped 12:26) and `docker images` (no images), in a separate terminal at 12:39 to 12:40 that was not recorded; the recording shows no `sudo` password prompt and no `pip install` outside Docker | about 5 minutes lost | - |
 | 4 | 12:45 to 12:47 | Edit requirements.txt: add `Pillow==13.0.0`, `pydantic==2.14.2`, `rich==15.0.0`; remove `requests`, `colorama` | Only partly saved: build 1 still installed requests and colorama and not pydantic (found at run 1) | - |
@@ -64,6 +64,21 @@ only the first (after build 2) is program output. The other copies are the
 shell redrawing an earlier multi-line `log` command while it was being
 edited from history (they appear in the middle of line-editing sequences and
 are not followed by a new prompt).
+
+## Follow-up checks after the run (not timed)
+
+These were done after END to explain the deptry results; they are not part
+of the baseline time or step counts.
+
+- Which file deptry read: with the scenario's `pyproject.toml` present, deptry
+  0.25.1 used its `[project].dependencies` (only `rich>=12.0`) and ignored
+  `--requirements-files requirements.txt`. With `pyproject.toml` removed,
+  deptry reported `DEP002` for both `requests` and `colorama` (checked by
+  Deng Lingsha on the scenario).
+- Why deptry missed `orjson`: on a small test repository, deptry 0.25.1
+  reported `importlib.import_module("x")` with a string literal at module
+  level, but not the same call inside a function. In the scenario the call is
+  inside `export_json()` in `media_catalog/export.py`.
 
 ## Totals
 
@@ -102,7 +117,7 @@ CMD ["python", "-m", "media_catalog", "--input", "samples", "--output", "output"
 ```
 
 - Packages found by pipreqs: Pillow, pydantic, rich
-- Packages found by deptry: PIL (Pillow) and pydantic missing. It reported no unused packages; this does not show that none were unused.
+- Packages found by deptry: PIL (Pillow) and pydantic missing. It reported no unused packages because it checked the imports against `pyproject.toml` (which declares only `rich`), not against `requirements.txt`, despite `--requirements-files`; it did not check `requests` or `colorama` at all (see Follow-up checks).
 - Runtime dependency found only by running the program: `orjson` (imported with `importlib.import_module("orjson")`; added unpinned, build 4 installed orjson 3.13.0)
 - Test environment issues found when running the tests: the image built up to build 4 had no pytest, so it was added to the Dockerfile for build 5; `tests/` is not copied into the image and was mounted from the host for the final test run
 - Non-Python prerequisite stated in the README: the `file` system utility. It was not added at first; run 2 failed because it was missing, and it was then added to the Dockerfile
