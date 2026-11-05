@@ -76,9 +76,12 @@ of the baseline time or step counts.
   deptry reported `DEP002` for both `requests` and `colorama` (checked by
   Deng Lingsha on the scenario).
 - Why deptry missed `orjson`: on a small test repository, deptry 0.25.1
-  reported `importlib.import_module("x")` with a string literal at module
-  level, but not the same call inside a function. In the scenario the call is
-  inside `export_json()` in `media_catalog/export.py`.
+  reported `importlib.import_module("x")` with a string literal only when the
+  call is a statement on its own, at module level or inside a function. When
+  the result is assigned (`m = importlib.import_module("x")`) or returned, it
+  was not reported. In the scenario the result is assigned:
+  `json_backend = importlib.import_module("orjson")` in `export_json()` in
+  `media_catalog/export.py`.
 
 ## Totals
 
