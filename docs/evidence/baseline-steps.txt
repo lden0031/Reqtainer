@@ -1,0 +1,72 @@
+12:29:24 | START
+12:32:49 | pipreqs: INFO: Not scanning for jupyter notebooks.
+WARNING: Import named Pillow not found locally. Trying to resolve it at the PyPI server.
+WARNING: Import named Pillow was resolved to pillow:13.0.0 package (https://pypi.org/project/pillow/).
+Please, verify manually the final list of requirements.txt to avoid possible dependency confusions.
+WARNING: Import named pydantic not found locally. Trying to resolve it at the PyPI server.
+WARNING: Import named pydantic was resolved to pydantic:2.14.2 package (https://pypi.org/project/pydantic/).
+Please, verify manually the final list of requirements.txt to avoid possible dependency confusions.
+WARNING: Import named rich not found locally. Trying to resolve it at the PyPI server.
+WARNING: Import named rich was resolved to rich:15.0.0 package (https://pypi.org/project/rich/).
+Please, verify manually the final list of requirements.txt to avoid possible dependency confusions.
+INFO: Successfully saved requirements file in /tmp/pipreqs-out.txt
+12:33:08 | deptry: Assuming the corresponding module name of package 'rich' is 'rich'. Install the package or configure a package_module_name_map entry to override this behaviour.
+Scanning 6 files...
+
+media_catalog/images.py:9:1: DEP001 'PIL' imported but missing from the dependency definitions
+media_catalog/validation.py:5:1: DEP001 'pydantic' imported but missing from the dependency definitions
+Found 2 dependency issues.
+
+For more information, see the documentation: https://deptry.com/
+12:43:37 | INCIDENT: pasted README into log with double quotes, shell ran parts of it; terminal restarted, no files changed
+12:44:26 | read README (done around 12:38, logged late)
+12:45:03 | refactor requirements.txt Pillow==13.0.0
+12:45:27 | refactor requirements.txt pydantic==2.14.2
+12:47:29 | refactor requirements.txt rich==15.0.0
+12:47:44 | remove requirements.txt requests
+colorama
+12:49:12 | build dockerfile now
+12:50:14 | finish building: [+] Building 16.5s (11/11) FINISHED                                                                      docker:default
+ => [internal] load build definition from Dockerfile                                                               0.0s
+ => => transferring dockerfile: 305B                                                                               0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                3.5s
+ => [internal] load .dockerignore                                                                                  0.0s
+ => => transferring context: 2B                                                                                    0.0s
+ => [1/6] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1  4.2s
+ => => resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1  0.1s
+ => => sha256:acca7542dfc736e9ce20cbefc58b2d09822276d15d4a0c531531a6f1b057928e 251B / 251B                         0.3s
+ => => sha256:3eb77115150676568f88e2957181b8f7e3014e797f1ce8cd640086dfbed45e35 1.29MB / 1.29MB                     0.7s
+ => => sha256:f574edac59d9f092df596f54e5b52656c803fd3ae30825b8ee5a189ed05f63d3 12.12MB / 12.12MB                   1.7s
+ => => sha256:6fc242d221a673263eabd14a9ad9584d3177c96e5cb504c891497338e2f912f5 29.86MB / 29.86MB                   2.6s
+ => => extracting sha256:6fc242d221a673263eabd14a9ad9584d3177c96e5cb504c891497338e2f912f5                          0.8s
+ => => extracting sha256:3eb77115150676568f88e2957181b8f7e3014e797f1ce8cd640086dfbed45e35                          0.1s
+ => => extracting sha256:f574edac59d9f092df596f54e5b52656c803fd3ae30825b8ee5a189ed05f63d3                          0.4s
+ => => extracting sha256:acca7542dfc736e9ce20cbefc58b2d09822276d15d4a0c531531a6f1b057928e                          0.0s
+ => [internal] load build context                                                                                  0.1s
+ => => transferring context: 10.57kB                                                                               0.0s
+ => [2/6] WORKDIR /app                                                                                             0.2s
+ => [3/6] COPY requirements.txt ./                                                                                 0.1s
+ => [4/6] RUN python -m pip install --no-cache-dir -r requirements.txt                                             5.7s
+ => [5/6] COPY media_catalog/ ./media_catalog/                                                                     0.1s
+ => [6/6] COPY samples/ ./samples/                                                                                 0.1s
+ => exporting to image                                                                                             2.4s
+ => => exporting layers                                                                                            1.6s
+ => => exporting manifest sha256:d6190e2807d86e7ba7b299eeb9039d45a5014bcfa98e1d095ecea9c6bd3a18f1                  0.0s
+ => => exporting config sha256:42b5fed7c9be15eb1fbe971abd250001b13245893460a909adfaf5ccf7ef6c9e                    0.0s
+ => => exporting attestation manifest sha256:9197220c96d1c7b96e17fed36aaa1ec4be37c1125d59bf06be9abdf93f7f460e      0.0s
+ => => exporting manifest list sha256:9db6e4bf2c302251c737de83e36ee32f85b5d9d7e5bfc617cf45025cc6bfec4e             0.0s
+ => => naming to docker.io/library/baseline:latest                                                                 0.0s
+ => => unpacking to docker.io/library/baseline:latest                                                              0.6s
+12:54:18 | requirements.txt update didnt apply, now updated requirements.txt and rebuilding docker
+12:58:23 | docker run --rm baseline
+error: The file command is not installed; follow the READMEs Linux setup
+12:59:06 | iteration 1: docker run failed, file command not installed; next: add apt-get install file to Dockerfile
+13:00:57 | orjson is not installed and is not prompted by pipreqs and deptry
+13:01:30 | add orsjon to requirements.txt
+13:01:44 | rebuilding docker
+13:03:57 | iteration 4: docker run ok, catalogued 3 images
+13:06:19 | iteration 4: docker run ok, pytest failed: pytest not installed in image, next add RUN python -m pip install --no-cache-dir pytest==8.3.5 in Dockerfile
+13:07:04 | rebuilding docker
+13:10:40 | iteration 5: all tests passed
+13:11:01 | END
+13:11:04 | INCIDENT: pasted README into log with double quotes, shell ran parts of it; terminal restarted, no files changed
