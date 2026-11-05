@@ -37,13 +37,13 @@ extract_readme_packages() {
                 echo -n "$result_packages"
             else
                 # No packages found.
-                echo -n ""
+                echo ""
             fi
 
         else
             # Assumes that no packages are needed.
             echo "README.md missing from input directory" >& 2
-            echo -n ""
+            echo ""
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
@@ -68,7 +68,7 @@ extract_python_run() {
                 tr -s ' ')
 
             # Ideally we'd get 1 word from raw. If there's none, we couldn't find it.
-            # If there's more than 1, we can't be sure which one to use.
+            # If there's more than 1, we can't be sure which one to use. In those cases, we return nothing.
             local raw_length=$(wc -w <<< "$raw")
             case "$raw_length" in
                 1)
@@ -77,21 +77,77 @@ extract_python_run() {
                     ;;
                 0)
                     echo "Run command not found" >& 2
-                    echo -n ""
+                    echo ""
                     ;;
                 *)
                     echo "Run command is ambiguous" >& 2
-                    echo -n ""
+                    echo ""
                     ;;
             esac
 
         else
             # Absence of README will lead to incomplete Dockerfile.
             echo "README.md missing from input directory" >& 2
-            echo -n ""
+            echo ""
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
+        exit 1
+    fi
+
+}
+
+generate_dockerfile() {
+    # Generates a Dockerfile on the root of the input repo directory.
+    # Linux packages and run command are extracted from the README.
+    # Structure of Dockerfile uses our Assignment 2 as reference.
+    if [ -d "$1" ]; then
+        local linux_packages=$(extract_readme_packages "$1")
+        local python_run=$(extract_python_run "$1")
+        local docker_path="$1/Dockerfile"
+
+        echo "Generating Dockerfile at root of $1" >& 2
+
+        # Start off with the header. Note the scope of this project only deals with Python 3.12.
+        echo "FROM python:3.12-slim" > "$docker_path"
+        echo "" >> "$docker_path"
+
+        # If there's any packages, we'll include the RUN line with said packages.
+        # cat << EOF basically just takes whatever we write until EOF.
+        # Indentation must be removed for this.
+        if [ -n "$linux_packages" ]; then
+            cat << EOF >> "$docker_path"
+RUN apt-get update && apt-get install -y --no-install-recommends \\
+    $linux_packages \\
+    && apt-get clean \\
+    && rm -rf /var/lib/apt/lists/*
+
+EOF
+        fi
+
+        # Another section to add to the Dockerfile. This is essentially just boilerplate.
+        cat << EOF >> "$docker_path"
+COPY requirements.txt .
+
+RUN python -m pip install -r requirements.txt
+
+COPY . .
+
+EOF
+
+        # Note if the run command is not found, we will be unable to place it here.
+        # In that case we'll leave a comment for clarification.
+        if [ -n "$python_run" ]; then
+            echo "ENTRYPOINT [\"python\", \"-m\", \"$python_run\"]" >> "$docker_path"
+        else
+            echo "# Unable to resolve run command. Manual input is required." >> "$docker_path"
+            echo "# ENTRYPOINT [\"python\", \"-m\", <REPLACE HERE>]" >> "$docker_path"
+        fi
+
+        echo "Dockerfile generated." >& 2
+
+    else
+        echo "generate_dockerfile requires an input directory" >& 2
         exit 1
     fi
 
