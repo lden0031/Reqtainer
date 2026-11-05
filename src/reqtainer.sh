@@ -104,6 +104,41 @@ extract_python_run() {
 
 }
 
+extract_python_ver() {
+    # Takes in a repo directory and extracts the Python version from the README located at the root.
+    # This is also used for creating the Dockerfile.
+    if [ -d "$1" ]; then
+        local readme="${1}/README.md"
+
+        if [ -f "$readme" ]; then
+            # We'll find the first mention of a Python (3.x) version in the README.
+            # This will be assumed to be the version.
+            local python_ver=$(grep -iE "python[[:space:]]*([>=:][[:space:]]*)?3\.[0-9]+" "$readme" |
+                grep -oE '3\.[0-9]+' |
+                head -n 1)
+
+            # A missing Python version will mean it'll be defaulted to 3.12 (as per the proposal).
+            if [ -n "$python_ver" ]; then
+                echo "README Python version: $python_ver" >& 2
+                echo "$python_ver"
+            else
+                echo "Python version cannot be found from README.md. Defaulting to 3.12" >& 2
+                echo "3.12"
+            fi
+
+        else
+            # Absence of README will lead to default 3.12.
+            echo "README.md missing from input directory." >& 2
+            echo "3.12"
+        fi
+
+    else
+        echo "extract_python_ver requires an input directory" >& 2
+        exit 1
+    fi
+
+}
+
 generate_requirements() {
     # Wrapper function for generating requirements.txt on the root of the input repo directory.
     # Logic for this is entirely handled by the Python side of our tool.
@@ -137,11 +172,12 @@ generate_dockerfile() {
 
         local linux_packages=$(extract_readme_packages "$1")
         local python_run=$(extract_python_run "$1")
+        local python_ver=$(extract_python_ver "$1")
 
         echo "Generating Dockerfile at root of $1" >& 2
 
         # Start off with the header. Note the scope of this project only deals with Python 3.12.
-        echo "FROM python:3.12-slim" > "$docker_path"
+        echo "FROM python:$python_ver-slim" > "$docker_path"
         echo "" >> "$docker_path"
 
         # If there's any packages, we'll include the RUN line with said packages.
