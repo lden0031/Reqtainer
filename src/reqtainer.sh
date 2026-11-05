@@ -102,9 +102,19 @@ generate_dockerfile() {
     # Linux packages and run command are extracted from the README.
     # Structure of Dockerfile uses our Assignment 2 as reference.
     if [ -d "$1" ]; then
+        # Before we continue, we need to check for an existing Dockerfile.
+        # User will be prompted for overwriting first.
+        local docker_path="$1/Dockerfile"
+        if [ -f "$docker_path" ]; then
+            local response
+            read -r -p "Existing Dockerfile found. Overwrite? (y/n): " response
+            if [[ "$response" != "y" && "$response" != "Y" ]]; then
+                echo "Dockerfile creation aborted." >& 2
+                return 0
+            fi
+
         local linux_packages=$(extract_readme_packages "$1")
         local python_run=$(extract_python_run "$1")
-        local docker_path="$1/Dockerfile"
 
         echo "Generating Dockerfile at root of $1" >& 2
 
