@@ -17,7 +17,7 @@ extract_readme_packages() {
             # Then, blackslashes and newlines are removed to flatten the result into a single string, and one space is left between each word.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'apt(-get)?[[:space:]]+install' |
-                sed -E 's/.*apt(-get)?[[:space:]]+install[[:space:]]//g' |
+                sed -E 's/.*apt(-get)?[[:space:]]+install[[:space:]]+//g' |
                 tr -d '\\\r\n' |
                 tr -s ' ')
 
@@ -51,6 +51,55 @@ extract_readme_packages() {
     fi
 }
 
+extract_python_run() {
+    # Takes in a repo directory and extracts the Python run command from the README located at the root.
+    # This is used for creating the Dockerfile.
+    if [ -d "$1" ]; then
+        local readme="${1}/README.md"
+
+        if [ -f "$readme" ]; then
+            # Once again, extract lines within code blocks. We'll filter lines containing "python", "python3" or "python3.x" with -m.
+            # Then we'll exclude those lines which mention pip install or pytest, since those are irrelevant.
+            local raw=$(sed -n '/^```/,/^```/p' "$readme" |
+                grep -E 'python(3(\.[0-9]+)?)?[[:space:]]+-m' |
+                grep -Ev 'pip install|pytest' |
+                sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m[[:space:]]+//g' |
+                tr -d '\\\r\n' |
+                tr -s ' ')
+
+            # Ideally we'd get 1 word from raw. If there's none, we couldn't find it.
+            # If there's more than 1, we can't be sure which one to use.
+            local raw_length=$(wc -w <<< "$raw")
+            case "$raw_length" in
+                1)
+                    echo "Run command found" >& 2
+                    echo "$raw"
+                    ;;
+                0)
+                    echo "Run command not found" >& 2
+                    echo -n ""
+                    ;;
+                *)
+                    echo "Run command is ambiguous" >& 2
+                    echo -n ""
+                    ;;
+            esac
+
+        else
+            # Absence of README will lead to incomplete Dockerfile.
+            echo "README.md missing from input directory" >& 2
+            echo -n ""
+
+    else
+        echo "extract_readme_packages requires an input directory" >& 2
+        exit 1
+    fi
+
+}
+
+
+
+# The main part of the script, which handles commands.
 if [ "$#" -eq 0 ]; then
     # Argument(s) missing.
     echo "Missing command.. Run './reqtainer.sh --help' to see available commands" >& 2
