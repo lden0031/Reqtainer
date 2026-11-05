@@ -5,6 +5,9 @@ set -o pipefail
 command="${1:-}"
 repo_dir="${2:-}"
 
+# Get the absolute path of where the script is. Needed to run the Python scripts.
+REQTAINER_HOME="$(cd "$(dirname "$0")" && pwd)"
+
 # Helper functions relevant to this script.
 extract_readme_packages() {
     # Takes in a repo directory and extracts linux packages from the README located at the root.
@@ -96,6 +99,20 @@ extract_python_run() {
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
+        exit 1
+    fi
+
+}
+
+generate_requirements() {
+    # Wrapper function for generating requirements.txt on the root of the input repo directory.
+    # Logic for this is entirely handled by the Python side of our tool.
+    if [ -d "$1" ]; then
+        echo "Attempting to generate requirements.txt..." >& 2
+        PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$repo_dir" --out "$repo_dir/requirements.txt" --format text
+
+    else
+        echo "generate_requirements requires an input directory" >& 2
         exit 1
     fi
 
@@ -204,6 +221,16 @@ else
             echo "  --generate-docker <repo>"
             echo "      Generates a Dockerfile, placing it in <repo>."
             echo "      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>."
+            ;;
+
+        --generate-reqs)
+            if [ -d "$repo_dir" ]; then
+                # The logic for generating requirements.txt will be entirely handled by the Python side.
+                generate_requirements "$repo_dir"
+            else
+                echo "Missing repo directory. Try again with './reqtainer.sh --generate_reqs <repo>'" >& 2
+                exit 1
+            fi
             ;;
 
         --generate-docker)
