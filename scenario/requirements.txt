@@ -1,0 +1,4 @@
+Pillow
+rich>=13.0
+requests
+colorama
