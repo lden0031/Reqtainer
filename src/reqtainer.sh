@@ -155,14 +155,14 @@ report_python_ver() {
                 echo "Python version: $python_ver"
             else
                 echo "Python version: unknown"
-                echo "      *Could not be found from README.md"
-                echo "      *A generated Dockerfile will assume and default to Python 3.12"
+                echo "      * Could not be found from README.md"
+                echo "      * A generated Dockerfile will assume and default to Python 3.12"
             fi
 
         else
             echo "Python version: unknown"
-            echo "      *README.md is missing"
-            echo "      *A generated Dockerfile will assume and default to Python 3.12"
+            echo "      * README.md is missing"
+            echo "      * A generated Dockerfile will assume and default to Python 3.12"
         fi
 
     else
@@ -270,13 +270,25 @@ compare_python_imports() {
 }
 
 list_readme_packages() {
-    # Lists Linux packages found from README, separated by comma and space.
+    # Lists Linux packages found from README, separated by comma and space, if there's any.
     # Also includes a count.
     if [ -d "$1" ]; then
-        echo "Listing system packages from README..." >& 2
-        local packages=$(extract_readme_packages "$1")
-        local pkg_count=$(echo "$packages" | wc -w)
-        echo "Found: $(echo "$packages" | sed 's/ /, /g')($pkg_count found)"
+        local readme="${1}/README.md"
+
+        if [ -f "$readme" ]; then
+            echo "Listing system packages from README..." >& 2
+            local packages=$(extract_readme_packages "$1")
+            local pkg_count=$(echo "$packages" | wc -w)
+
+            if [ "$pkg_count" -gt 0 ]; then
+                echo "Found: $(echo "$packages" | sed 's/ /, /g')($pkg_count found)"
+            else
+                echo "No packages found."
+            fi
+
+        else
+            echo "Warning: README.md missing from repo root. System packages and Python version cannot be identified."
+        fi
 
     else
         echo "list_readme_packages requires an input directory" >& 2
