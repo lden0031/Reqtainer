@@ -104,7 +104,7 @@ extract_python_run() {
         fi
 
     else
-        echo "extract_readme_packages requires an input directory" >& 2
+        echo "extract_python_run requires an input directory" >& 2
         exit 2
     fi
 
@@ -185,9 +185,9 @@ generate_requirements() {
         echo "Attempting to generate requirements.txt..." >& 2
         if [ "$force" = "1" ]; then
             # Bypass the overwrite prompt.
-            PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$repo_dir" --out "$repo_dir/requirements.txt" --format text --force
+            PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$1" --out "$repo_dir/requirements.txt" --format text --force
         else
-            PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$repo_dir" --out "$repo_dir/requirements.txt" --format text
+            PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$1" --out "$repo_dir/requirements.txt" --format text
         fi
 
     else
@@ -284,7 +284,7 @@ compare_python_imports() {
     # Logic for this is entirely handled by the Python side of our tool.
     if [ -d "$1" ]; then
         echo "Listing and comparing imports..." >& 2
-        PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer check "$repo_dir" --format text
+        PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer check "$1" --format text
 
     else
         echo "compare_python_imports requires an input directory" >& 2
