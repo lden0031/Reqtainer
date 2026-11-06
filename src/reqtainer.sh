@@ -139,6 +139,39 @@ extract_python_ver() {
 
 }
 
+report_python_ver() {
+    # Altered version of extract_python_ver, used as part of generating the report.
+    if [ -d "$1" ]; then
+        local readme="${1}/README.md"
+
+        if [ -f "$readme" ]; then
+            # We'll find the first mention of a Python (3.x) version in the README.
+            # This will be assumed to be the version.
+            local python_ver=$(grep -iE "python[[:space:]]*([>=:][[:space:]]*)?3\.[0-9]+" "$readme" |
+                grep -oE '3\.[0-9]+' |
+                head -n 1)
+
+            if [ -n "$python_ver" ]; then
+                echo "Python version: $python_ver"
+            else
+                echo "Python version: unknown"
+                echo "      *Could not be found from README.md"
+                echo "      *A generated Dockerfile will assume and default to Python 3.12"
+            fi
+
+        else
+            echo "Python version: unknown"
+            echo "      *README.md is missing"
+            echo "      *A generated Dockerfile will assume and default to Python 3.12"
+        fi
+
+    else
+        echo "report_python_ver requires an input directory" >& 2
+        exit 1
+    fi
+
+}
+
 generate_requirements() {
     # Wrapper function for generating requirements.txt on the root of the input repo directory.
     # Logic for this is entirely handled by the Python side of our tool.
@@ -176,7 +209,7 @@ generate_dockerfile() {
 
         echo "Generating Dockerfile at root of $1" >& 2
 
-        # Start off with the header. Note the scope of this project only deals with Python 3.12.
+        # Start off with the header, with the Python version found (default 3.12).
         echo "FROM python:$python_ver-slim" > "$docker_path"
         echo "" >> "$docker_path"
 
@@ -223,6 +256,34 @@ EOF
 
 }
 
+compare_python_imports() {
+    # Lists external imports from the repo's Python scripts, and also does a comparison against the README, if it exists.
+    # Logic for this is entirely handled by the Python side of our tool.
+    if [ -d "$1" ]; then
+        echo "Listing and comparing imports..." >& 2
+        PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer check "$repo_dir" --format text
+
+    else
+        echo "compare_python_imports requires an input directory" >& 2
+        exit 1
+    fi
+}
+
+list_readme_packages() {
+    # Lists Linux packages found from README, separated by comma and space.
+    # Also includes a count.
+    if [ -d "$1" ]; then
+        echo "Listing system packages from README..." >& 2
+        local packages=$(extract_readme_packages "$1")
+        local pkg_count=$(echo "$packages" | wc -w)
+        echo "Found: $(echo "$packages" | sed 's/ /, /g')($pkg_count found)"
+
+    else
+        echo "list_readme_packages requires an input directory" >& 2
+        exit 1
+    fi
+}
+
 
 
 # The main part of the script, which handles commands.
@@ -257,6 +318,23 @@ else
             echo "  --generate-docker <repo>"
             echo "      Generates a Dockerfile, placing it in <repo>."
             echo "      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>."
+            ;;
+
+        --report)
+            if [ -d "$repo_dir" ]; then
+                # Generate a simple human-readable report for the identified Linux and Python packages.
+                # This will also make a comparison with the existing requirements.txt. Note that this does not make a Dockerfile comparison.
+                echo "------- README REQUIREMENTS -------"
+                list_readme_packages "$repo_dir"
+                echo ""
+                report_python_ver "$repo_dir"
+                echo ""
+                echo "------- PYTHON PACKAGES -------"
+                compare_python_imports "$repo_dir"
+            else
+                echo "Missing repo directory. Try again with './reqtainer.sh --report <repo>'" >& 2
+                exit 1
+            fi
             ;;
 
         --generate-reqs)
