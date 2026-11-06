@@ -23,7 +23,7 @@ extract_readme_packages() {
             # sed is used again to remove everything (e.g. sudo apt install) before a package's name and after (e.g. a comment).
             # Result is then flattened into a single string, and one space is left between each word.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
-                sed ':a; /\\[[:space:]]*$/ { N; s/\\\n/ /; ba; }' |
+                sed ':a; /\\[[:space:]]*$/ { N; s/\\[[:space:]]*\n/ /; ba; }' |
                 grep -E 'apt(-get)?[[:space:]]+install' |
                 sed -E 's/.*apt(-get)?[[:space:]]+install//; s/(&&|\|\||;|\||>|#).*//' |
                 tr '\n' ' ' |
