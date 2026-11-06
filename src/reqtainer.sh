@@ -66,29 +66,30 @@ extract_python_run() {
 
         if [ -f "$readme" ]; then
             # Once again, extract lines within code blocks. We'll filter lines containing "python", "python3" or "python3.x" with -m.
-            # Then we'll exclude those lines which mention pip install or pytest, since those are irrelevant.
+            # Then we'll exclude those lines which mention pip install, pytest, or venv, since those are irrelevant.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'python(3(\.[0-9]+)?)?[[:space:]]+-m' |
-                grep -Ev 'pip install|pytest|venv' |
-                sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m//g' |
-                tr -d '\\\r\n' |
+                grep -Ev 'pip|pytest|venv' |
+                sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m[[:space:]]+//g' |
                 tr -s ' ')
 
-            # Ideally we'd get 1 word from raw. If there's none, we couldn't find it.
-            # If there's more than 1, we can't be sure which one to use. In those cases, we return nothing.
-            local raw_length=$(wc -w <<< "$raw")
-            case "$raw_length" in
-                1)
-                    echo "Python run command found." >& 2
-                    echo "$raw"
-                    ;;
-                0)
+            # If there's more than 1 line, we can't be sure which one to use. In those cases, we return nothing.
+            # Note that $raw doesn't have a trailing newline.
+            case "$raw" in
+                "")
+                    # Empty, so we couldn't find the command.
                     echo "Python run command not found." >& 2
                     echo ""
                     ;;
-                *)
+                *$'\n'*)
+                    # There's a newline inside, implying there's 2 or more lines of commands.
                     echo "Python run command is ambiguous." >& 2
                     echo ""
+                    ;;
+                *)
+                    # There's only one line, which is valid.
+                    echo "Python run command found." >& 2
+                    echo "$raw"
                     ;;
             esac
 
