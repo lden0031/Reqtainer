@@ -43,7 +43,7 @@ the full session was recorded with `script` (`docs/evidence/reqtainer-session.lo
 
 - Wall-clock time: 8 min 13 s
 - Manual steps: 5 (3 tool steps: report, generate requirements, generate Dockerfile; 2 file edits: the pytest line in the Dockerfile, and the PIL to Pillow fix in requirements.txt)
-- Build-and-run iterations: 2 builds (1 failed)
+- Build-and-run iterations: 2 builds (1 failed); 32.7 s of build time in total (18.9 s for the failed build, 13.8 s)
 - Container runs: 2
 - Final test result: 7 passed
 - Manual fixes to ReqTainer's output: 1 (PIL to Pillow, the import-name limitation in proposal Section 3)
@@ -101,6 +101,7 @@ CMD ["python", "-m", "media_catalog", "--input", "samples", "--output", "output"
 | Wall-clock time | 41 min 37 s (about 36 min without the incident) | 8 min 13 s |
 | Manual steps | 8 | 5 |
 | Builds | 5 | 2 |
+| Total build time | 66.1 s | 32.7 s |
 | Container runs | 10 | 2 |
 | `orjson` (`json_backend = importlib.import_module("orjson")`) | Missed by pipreqs and deptry; found at run 3 | Reported before any build |
 | `pydantic` | pipreqs and deptry | Reported |
@@ -119,5 +120,11 @@ names and versions on the PyPI server during the baseline (its warnings say
 so), which is how the baseline requirements.txt got pinned versions, while
 ReqTainer works offline by design (the project requires it) and leaves new
 packages unpinned. deptry ran locally and needed no network. Installing
-packages during `docker build` used the network in both runs. Detection accuracy against the expected answers is
+packages during `docker build` used the network in both runs. The generated
+Dockerfile uses `COPY . .`, so `tests/` was already in the ReqTainer image,
+while the baseline image (built from the scenario's own Dockerfile) did not
+contain it; that accounts for part of the baseline's extra container runs
+(runs 6 to 9, spent finding the missing tests). Both runs used the same final
+test command with the tests mounted from the host, so the end condition is
+the same. Detection accuracy against the expected answers is
 assessed separately once `docs/scenario.md` is published.
