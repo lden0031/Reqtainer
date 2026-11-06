@@ -243,10 +243,15 @@ EOF
         # Note if the run command is not found, we will be unable to place it here.
         # In that case we'll leave a comment for clarification.
         if [ -n "$python_run" ]; then
-            echo "ENTRYPOINT [\"python\", \"-m\", \"$python_run\"]" >> "$docker_path"
+            # python_run may contain multiple words, which we'll have to put into this list.
+            local cmd="[\"python\", \"-m\""
+            for w in $python_run; do
+                cmd+=", \"$w\""
+            done
+            echo "CMD $cmd]" >> "$docker_path"
         else
             echo "# Unable to resolve run command. Manual input is required." >> "$docker_path"
-            echo "# ENTRYPOINT [\"python\", \"-m\", <REPLACE HERE>]" >> "$docker_path"
+            echo "# CMD [\"python\", \"-m\", <REPLACE HERE>]" >> "$docker_path"
         fi
 
         echo "Dockerfile generated." >& 2
