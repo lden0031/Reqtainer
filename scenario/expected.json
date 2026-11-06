@@ -1,0 +1,407 @@
+{
+  "description": "Published after the baseline (docs/baseline-log.md) and the ReqTainer run (docs/reqtainer-log.md) were recorded. Expected values are unchanged since 2026-11-02; only description, generated_from, the C08 status and baseline_results were updated.",
+  "generated_from": "MY-T03-04 scanner/visitor/declared/reconcile/cli implementation available on 2026-11-02; README extraction checked in the ReqTainer run on 2026-11-06",
+  "ground_truth": {
+    "runtime_python_distributions": [
+      "Pillow",
+      "pydantic",
+      "orjson",
+      "rich"
+    ],
+    "test_only_python_distributions": [
+      "pytest"
+    ],
+    "linux_system_packages": [
+      "file"
+    ],
+    "initial_requirements_missing_actual": [
+      "pydantic",
+      "orjson"
+    ],
+    "initial_requirements_possibly_unused_actual": [
+      "requests",
+      "colorama"
+    ],
+    "import_to_distribution_mapping_limitation": {
+      "import_name": "PIL",
+      "pip_distribution": "Pillow"
+    },
+    "required_rich_constraint": "rich>=13.0 (initial requirements.txt takes precedence over pyproject.toml for ReqTainer; compatibility must still be evaluated separately)"
+  },
+  "expected_reqtainer_check": {
+    "files_scanned": 7,
+    "external": {
+      "orjson": [
+        {
+          "file": "media_catalog/export.py",
+          "line": 11,
+          "scope": "runtime",
+          "kind": "importlib"
+        }
+      ],
+      "PIL": [
+        {
+          "file": "media_catalog/images.py",
+          "line": 9,
+          "scope": "runtime",
+          "kind": "from"
+        },
+        {
+          "file": "tests/test_catalog.py",
+          "line": 10,
+          "scope": "test",
+          "kind": "from"
+        }
+      ],
+      "pydantic": [
+        {
+          "file": "media_catalog/validation.py",
+          "line": 5,
+          "scope": "runtime",
+          "kind": "from"
+        },
+        {
+          "file": "tests/test_catalog.py",
+          "line": 11,
+          "scope": "test",
+          "kind": "from"
+        }
+      ],
+      "pytest": [
+        {
+          "file": "tests/test_catalog.py",
+          "line": 9,
+          "scope": "test",
+          "kind": "import"
+        }
+      ],
+      "rich": [
+        {
+          "file": "media_catalog/__main__.py",
+          "line": 9,
+          "scope": "runtime",
+          "kind": "from"
+        }
+      ]
+    },
+    "used": [
+      {
+        "package": "rich",
+        "requirement": "rich>=13.0",
+        "source": "requirements.txt",
+        "line": 2
+      }
+    ],
+    "missing": [
+      {
+        "package": "orjson",
+        "scope": "runtime",
+        "locations": [
+          {
+            "file": "media_catalog/export.py",
+            "line": 11,
+            "scope": "runtime",
+            "kind": "importlib"
+          }
+        ]
+      },
+      {
+        "package": "PIL",
+        "scope": "runtime",
+        "locations": [
+          {
+            "file": "media_catalog/images.py",
+            "line": 9,
+            "scope": "runtime",
+            "kind": "from"
+          },
+          {
+            "file": "tests/test_catalog.py",
+            "line": 10,
+            "scope": "test",
+            "kind": "from"
+          }
+        ]
+      },
+      {
+        "package": "pydantic",
+        "scope": "runtime",
+        "locations": [
+          {
+            "file": "media_catalog/validation.py",
+            "line": 5,
+            "scope": "runtime",
+            "kind": "from"
+          },
+          {
+            "file": "tests/test_catalog.py",
+            "line": 11,
+            "scope": "test",
+            "kind": "from"
+          }
+        ]
+      },
+      {
+        "package": "pytest",
+        "scope": "test",
+        "locations": [
+          {
+            "file": "tests/test_catalog.py",
+            "line": 9,
+            "scope": "test",
+            "kind": "import"
+          }
+        ]
+      }
+    ],
+    "possibly_unused": [
+      {
+        "package": "Pillow",
+        "requirement": "Pillow",
+        "source": "requirements.txt",
+        "line": 1
+      },
+      {
+        "package": "requests",
+        "requirement": "requests",
+        "source": "requirements.txt",
+        "line": 3
+      },
+      {
+        "package": "colorama",
+        "requirement": "colorama",
+        "source": "requirements.txt",
+        "line": 4
+      }
+    ],
+    "warnings": [
+      "rich is declared differently: rich>=13.0 (requirements.txt:2) vs rich>=12.0 (pyproject.toml); using rich>=13.0"
+    ],
+    "note": "Import names are compared with declared package names as-is; a package whose import name differs (e.g. yaml / PyYAML) can appear as both missing and possibly unused.",
+    "local_modules": [
+      "__main__",
+      "catalog",
+      "export",
+      "images",
+      "media_catalog",
+      "test_catalog",
+      "tests",
+      "validation"
+    ],
+    "expected_check_exit_code_default": 1,
+    "expected_check_exit_code_include_tests": 1,
+    "excluded_environment_dependent_fields": [
+      "repo",
+      "declared_sources"
+    ]
+  },
+  "expected_reqtainer_requirements": {
+    "default": "# Generated by ReqTainer from the repository's imports.\n# Packages without a version were not declared before; versions are not pinned.\norjson\nPIL\npydantic\nrich>=13.0\n\n# used only by tests (rerun with --include-tests to list them above):\n# pytest\n\n# possibly unused (declared but never imported; review before deleting):\n# Pillow  (requirements.txt)\n# requests  (requirements.txt)\n# colorama  (requirements.txt)\n",
+    "include_tests": "# Generated by ReqTainer from the repository's imports.\n# Packages without a version were not declared before; versions are not pinned.\norjson\nPIL\npydantic\npytest\nrich>=13.0\n\n# possibly unused (declared but never imported; review before deleting):\n# Pillow  (requirements.txt)\n# requests  (requirements.txt)\n# colorama  (requirements.txt)\n"
+  },
+  "expected_media_catalog": {
+    "catalog": {
+      "schema_version": 1,
+      "total": 3,
+      "images": [
+        {
+          "filename": "landscape.png",
+          "width": 320,
+          "height": 180,
+          "format": "PNG",
+          "mime_type": "image/png",
+          "thumbnail_path": "thumbnails/landscape.png.thumb.png"
+        },
+        {
+          "filename": "portrait.png",
+          "width": 180,
+          "height": 320,
+          "format": "PNG",
+          "mime_type": "image/png",
+          "thumbnail_path": "thumbnails/portrait.png.thumb.png"
+        },
+        {
+          "filename": "square.png",
+          "width": 256,
+          "height": 256,
+          "format": "PNG",
+          "mime_type": "image/png",
+          "thumbnail_path": "thumbnails/square.png.thumb.png"
+        }
+      ]
+    },
+    "thumbnail_sizes": {
+      "thumbnails/landscape.png.thumb.png": [
+        128,
+        72
+      ],
+      "thumbnails/portrait.png.thumb.png": [
+        72,
+        128
+      ],
+      "thumbnails/square.png.thumb.png": [
+        128,
+        128
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "title": "Undeclared metadata validator",
+      "locations": [
+        {
+          "file": "media_catalog/validation.py",
+          "line": 5
+        }
+      ],
+      "ground_truth": "pydantic is required at runtime, but was omitted from requirements.txt",
+      "expected_reqtainer": {
+        "category": "missing",
+        "package": "pydantic",
+        "scope": "runtime"
+      }
+    },
+    {
+      "id": "C02",
+      "title": "Undeclared dynamically imported exporter",
+      "locations": [
+        {
+          "file": "media_catalog/export.py",
+          "line": 11
+        }
+      ],
+      "ground_truth": "orjson is required at export time but omitted from requirements.txt",
+      "expected_reqtainer": {
+        "category": "missing",
+        "package": "orjson",
+        "scope": "runtime",
+        "kind": "importlib"
+      },
+      "baseline_observation": "Do not preassign a pipreqs/deptry result; evaluate static detection before execution and eventual discovery through normal runtime separately."
+    },
+    {
+      "id": "C03",
+      "title": "Import/distribution name mismatch",
+      "locations": [
+        {
+          "file": "media_catalog/images.py",
+          "line": 9
+        },
+        {
+          "file": "requirements.txt",
+          "line": 1
+        }
+      ],
+      "ground_truth": "Pillow is correctly declared and used; its import namespace is PIL.",
+      "expected_reqtainer": {
+        "category": "known_limitation",
+        "missing": "PIL",
+        "possibly_unused": "Pillow",
+        "generated_package": "PIL"
+      }
+    },
+    {
+      "id": "C04",
+      "title": "Stale HTTP dependency",
+      "locations": [
+        {
+          "file": "requirements.txt",
+          "line": 3
+        }
+      ],
+      "ground_truth": "requests is not imported in this offline service",
+      "expected_reqtainer": {
+        "category": "possibly_unused",
+        "package": "requests"
+      }
+    },
+    {
+      "id": "C05",
+      "title": "Stale console dependency",
+      "locations": [
+        {
+          "file": "requirements.txt",
+          "line": 4
+        }
+      ],
+      "ground_truth": "colorama is not imported; rich is used for CLI status instead",
+      "expected_reqtainer": {
+        "category": "possibly_unused",
+        "package": "colorama"
+      }
+    },
+    {
+      "id": "C06",
+      "title": "Test-only dependency",
+      "locations": [
+        {
+          "file": "tests/test_catalog.py",
+          "line": 9
+        }
+      ],
+      "ground_truth": "pytest is needed for tests, not for production runtime",
+      "expected_reqtainer": {
+        "category": "missing",
+        "package": "pytest",
+        "scope": "test",
+        "generated_default": "comment",
+        "generated_with_include_tests": "dependency line"
+      }
+    },
+    {
+      "id": "C07",
+      "title": "Conflicting declared version constraints",
+      "locations": [
+        {
+          "file": "requirements.txt",
+          "line": 2
+        },
+        {
+          "file": "pyproject.toml",
+          "line": 6
+        }
+      ],
+      "ground_truth": "rich is used by the CLI but the two dependency sources disagree",
+      "expected_reqtainer": {
+        "category": "warning",
+        "preferred": "rich>=13.0",
+        "conflicting": "rich>=12.0"
+      }
+    },
+    {
+      "id": "C08",
+      "title": "System dependency documented in README",
+      "locations": [
+        {
+          "file": "README.md",
+          "line": 18
+        }
+      ],
+      "ground_truth": "image MIME detection executes the external file command; README documents Linux installation",
+      "expected_reqtainer": {
+        "category": "dockerfile_requirement",
+        "package": "file",
+        "source": "README.md",
+        "status": "verified in the ReqTainer run on 2026-11-06 (docs/reqtainer-log.md): README extraction found file from 'sudo apt-get install -y file' and the generated Dockerfile installs it"
+      }
+    },
+    {
+      "id": "C09",
+      "title": "Stale checked-in Dockerfile",
+      "locations": [
+        {
+          "file": "Dockerfile",
+          "line": 1
+        }
+      ],
+      "ground_truth": "the initial Dockerfile lacks an apt-get installation for file and uses stale Python dependency declarations",
+      "expected_reqtainer": {
+        "category": "manual_comparison_only",
+        "static_detection": "not supported",
+        "dockerfile_system_package": "file should be present in corrected generated Dockerfile, if extractor supports README command"
+      }
+    }
+  ],
+  "baseline_results": "Recorded separately, not used to change expected values: docs/baseline-log.md and docs/reqtainer-log.md (raw evidence in docs/evidence/)."
+}
