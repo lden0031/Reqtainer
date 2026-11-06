@@ -13,3 +13,4 @@ COPY . .
 RUN chmod +x src/reqtainer.sh
 
 ENTRYPOINT ["src/reqtainer.sh"]
+CMD ["--help"]
