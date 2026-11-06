@@ -54,7 +54,7 @@ extract_readme_packages() {
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 }
 
@@ -101,7 +101,7 @@ extract_python_run() {
 
     else
         echo "extract_readme_packages requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 
 }
@@ -136,7 +136,7 @@ extract_python_ver() {
 
     else
         echo "extract_python_ver requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 
 }
@@ -169,7 +169,7 @@ report_python_ver() {
 
     else
         echo "report_python_ver requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 
 }
@@ -183,7 +183,7 @@ generate_requirements() {
 
     else
         echo "generate_requirements requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 
 }
@@ -200,8 +200,8 @@ generate_dockerfile() {
             local response
             read -r -p "Existing Dockerfile found. Overwrite? (y/n): " response
             if [[ "$response" != "y" && "$response" != "Y" ]]; then
-                echo "Dockerfile creation aborted." >& 2
-                return 0
+                echo "Overwriting denied, Dockerfile creation aborted." >& 2
+                return 2
             fi
         fi
 
@@ -258,7 +258,7 @@ EOF
 
     else
         echo "generate_dockerfile requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 
 }
@@ -272,7 +272,7 @@ compare_python_imports() {
 
     else
         echo "compare_python_imports requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 }
 
@@ -299,7 +299,7 @@ list_readme_packages() {
 
     else
         echo "list_readme_packages requires an input directory" >& 2
-        exit 1
+        exit 2
     fi
 }
 
@@ -309,12 +309,12 @@ list_readme_packages() {
 if [ "$#" -eq 0 ]; then
     # Argument(s) missing.
     echo "Missing command. Run './reqtainer.sh --help' to see available commands" >& 2
-    exit 1
+    exit 2
 
 elif [ -z "$command" ] || [ -e "$command" ]; then
     # Empty command or file path, which is disallowed.
     echo "Command must be a non-empty string and not a file path. Run './reqtainer.sh --help' to see available commands" >& 2
-    exit 1
+    exit 2
 
 else
     # Case statement used to handle each of the commands in this script.
@@ -354,7 +354,7 @@ else
                 compare_python_imports "$repo_dir"
             else
                 echo "Missing repo directory. Try again with './reqtainer.sh --report <repo>'" >& 2
-                exit 1
+                exit 2
             fi
             ;;
 
@@ -363,8 +363,8 @@ else
                 # The logic for generating requirements.txt will be entirely handled by the Python side.
                 generate_requirements "$repo_dir"
             else
-                echo "Missing repo directory. Try again with './reqtainer.sh --generate_reqs <repo>'" >& 2
-                exit 1
+                echo "Missing repo directory. Try again with './reqtainer.sh --generate-reqs <repo>'" >& 2
+                exit 2
             fi
             ;;
 
@@ -372,14 +372,14 @@ else
             if [ -d "$repo_dir" ]; then
                 generate_dockerfile "$repo_dir"
             else
-                echo "Missing repo directory. Try again with './reqtainer.sh --generate_docker <repo>'" >& 2
-                exit 1
+                echo "Missing repo directory. Try again with './reqtainer.sh --generate-docker <repo>'" >& 2
+                exit 2
             fi
             ;;
         
         *)
             echo "Unknown command. Run './reqtainer.sh --help' to see recognized commands" >& 2
-            exit 1
+            exit 2
             ;;
 
     esac
