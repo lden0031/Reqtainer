@@ -298,7 +298,7 @@ list_readme_packages() {
 
 
 
-# The main part of the script, which handles commands.
+# The main part of the script, which handles the main flow and commands.
 if [ "$#" -eq 0 ]; then
     # Argument(s) missing.
     echo "Missing command. Run './reqtainer.sh --help' to see available commands" >& 2
@@ -327,9 +327,11 @@ else
             echo "  --generate-reqs <repo>"
             echo "      Generates a requirements.txt, placing it in <repo>."
             echo "      Python package dependencies are identified from <repo>."
+            echo "      Prompt for overwriting required if requirements.txt already exists."
             echo "  --generate-docker <repo>"
             echo "      Generates a Dockerfile, placing it in <repo>."
             echo "      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>."
+            echo "      Prompt for overwriting required if Dockerfile already exists."
             ;;
 
         --report)
@@ -372,7 +374,6 @@ else
             echo "Unknown command. Run './reqtainer.sh --help' to see recognized commands" >& 2
             exit 1
             ;;
-
 
     esac
 
