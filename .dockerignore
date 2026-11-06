@@ -1,0 +1,16 @@
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+.git
+.gitignore
+
+# We don't need these, it's unnecessary bloat.
+demo-output/
+docs/
+tests/
+README.md
