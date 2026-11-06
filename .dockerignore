@@ -1,10 +1,10 @@
-__pycache__/
-*.pyc
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
 .venv/
 venv/
 .pytest_cache/
 *.egg-info/
-.DS_Store
 
 .git
 .gitignore
