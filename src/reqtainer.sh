@@ -73,8 +73,8 @@ extract_python_run() {
             # Then we'll exclude those lines which mention pip install, pytest, or venv, since those are irrelevant.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'python(3(\.[0-9]+)?)?[[:space:]]+-m' |
-                grep -Ev 'pip|pytest|venv' |
                 sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m[[:space:]]+//g' |
+                grep -Ev '^(pip|pytest|venv)([[:space:]]|$)' |
                 tr -s ' ')
 
             # If there's more than 1 line, we can't be sure which one to use. In those cases, we return nothing.
