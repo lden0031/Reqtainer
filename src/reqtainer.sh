@@ -17,12 +17,12 @@ extract_readme_packages() {
         if [ -f "$readme" ]; then
             # sed is used first to extract lines within code blocks (```).
             # Then, grep to extract lines with apt install or apt-get install.
-            # sed is used again to remove everything (e.g. sudo apt install) before a package's name.
-            # Then, blackslashes and newlines are removed to flatten the result into a single string, and one space is left between each word.
+            # sed is used again to remove everything (e.g. sudo apt install) before a package's name and after (e.g. a comment).
+            # Result is then flattened into a single string, and one space is left between each word.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'apt(-get)?[[:space:]]+install' |
-                sed -E 's/.*apt(-get)?[[:space:]]+install//g' |
-                tr -d '\\\r\n' |
+                sed -E 's/.*apt(-get)?[[:space:]]+install//; s/(&&|\|\||;|\||>|#).*//' |
+                tr '\n' ' ' |
                 tr -s ' ')
 
             # We'll store a list of packages here.
@@ -38,7 +38,8 @@ extract_readme_packages() {
 
             if [ ${#packages[@]} -gt 0 ]; then
                 # Remove duplicate packages and output the result.
-                local result_packages=$(echo -n "${packages[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' ')
+                # xargs will strip all leading/trailing whitespace.
+                local result_packages=$(echo -n "${packages[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' ' | xargs)
                 echo -n "$result_packages"
             else
                 # No packages found.
@@ -68,7 +69,7 @@ extract_python_run() {
             # Then we'll exclude those lines which mention pip install or pytest, since those are irrelevant.
             local raw=$(sed -n '/^```/,/^```/p' "$readme" |
                 grep -E 'python(3(\.[0-9]+)?)?[[:space:]]+-m' |
-                grep -Ev 'pip install|pytest' |
+                grep -Ev 'pip install|pytest|venv' |
                 sed -E 's/.*python(3(\.[0-9]+)?)?[[:space:]]+-m//g' |
                 tr -d '\\\r\n' |
                 tr -s ' ')
@@ -281,7 +282,7 @@ list_readme_packages() {
             local pkg_count=$(echo "$packages" | wc -w)
 
             if [ "$pkg_count" -gt 0 ]; then
-                echo "Found: $(echo "$packages" | sed 's/ /, /g')($pkg_count found)"
+                echo "Found: $(echo "$packages" | sed 's/ /, /g') ($pkg_count found)"
             else
                 echo "No packages found."
             fi
