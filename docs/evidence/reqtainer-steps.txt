@@ -1,0 +1,11 @@
+13:49:19 | START (ReqTainer run, scenario at 44a9a31)
+13:51:25 | report: Dockerfile requires file, current requirements.txt missing orjson, PIL, dydantic, pytest(test only), Pillow is PIL, requests and colorama is unused
+13:52:01 | generated requirements.txt
+13:52:14 | generated Dockerfile
+13:52:59 | edit Dockerfile: add pytest line (same as baseline)
+13:54:37 | build 1: failed to build due to requirements.txt contains PIL which no matching distribution found
+13:55:36 | requirements.txt: changed PIL to Pillow (flagged in original requirements.txt) and remain in current requirements.txt as comments
+13:56:21 | build 2: success
+13:56:57 | run 1: Catalogued 3 image (success)
+13:57:23 | run 2: pytest all test passed
+13:57:32 | END
