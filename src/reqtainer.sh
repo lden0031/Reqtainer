@@ -37,10 +37,10 @@ extract_readme_packages() {
             done
 
             if [ ${#packages[@]} -gt 0 ]; then
-                # Remove duplicate packages and output the result.
+                # Remove duplicate packages and output the result. awk is used to preserve the original order.
                 # xargs will strip all leading/trailing whitespace.
-                local result_packages=$(echo -n "${packages[@]}" | tr ' ' '\n' | sort -u | tr '\n' ' ' | xargs)
-                echo -n "$result_packages"
+                local result_packages=$(printf '%s\n' "${packages[@]}" | awk '!seen[$0]++' | xargs)
+                echo "$result_packages"
             else
                 # No packages found.
                 echo ""
