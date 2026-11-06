@@ -4,6 +4,8 @@ set -o pipefail
 
 command="${1:-}"
 repo_dir="${2:-}"
+# In case we need to force overwriting.
+force="0"
 
 # Get the absolute path of where the script is. Needed to run the Python scripts.
 REQTAINER_HOME="$(cd "$(dirname "$0")" && pwd)"
@@ -179,7 +181,12 @@ generate_requirements() {
     # Logic for this is entirely handled by the Python side of our tool.
     if [ -d "$1" ]; then
         echo "Attempting to generate requirements.txt..." >& 2
-        PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$repo_dir" --out "$repo_dir/requirements.txt" --format text
+        if [ "$force" = "1" ]; then
+            # Bypass the overwrite prompt.
+            PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$repo_dir" --out "$repo_dir/requirements.txt" --format text --force
+        else
+            PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer requirements "$repo_dir" --out "$repo_dir/requirements.txt" --format text
+        fi
 
     else
         echo "generate_requirements requires an input directory" >& 2
@@ -194,9 +201,16 @@ generate_dockerfile() {
     # Structure of Dockerfile uses our Assignment 2 as reference.
     if [ -d "$1" ]; then
         # Before we continue, we need to check for an existing Dockerfile.
-        # User will be prompted for overwriting first.
+        # And if not forced, user will be prompted for overwriting first.
         local docker_path="$1/Dockerfile"
-        if [ -f "$docker_path" ]; then
+        if [ -f "$docker_path" ] && [ "$force" != "1" ]; then
+            # If this is is being run on a non-interactive terminal (e.g. scripts, tests),
+            # we won't be waiting for input.
+            if [ ! -t 0 ]; then
+                echo "Error: $docker_path already exists. Use --force to overwrite." >& 2
+                exit 2
+            fi
+
             local response
             read -r -p "Existing Dockerfile found. Overwrite? (y/n): " response
             if [[ "$response" != "y" && "$response" != "Y" ]]; then
@@ -327,18 +341,18 @@ else
             echo "  -Generation of requirements.txt/Dockerfile"
             echo ""
             echo "Commands:"
-            echo "  --help / -h"
+            echo "  --help | -h"
             echo "      Displays this help message."
             echo "  --report <repo>"
             echo "      Reports found Python dependencies and Linux packages in <repo>."
-            echo "  --generate-reqs <repo>"
+            echo "  --generate-reqs <repo> [--force | -f]"
             echo "      Generates a requirements.txt, placing it in <repo>."
             echo "      Python package dependencies are identified from <repo>."
-            echo "      Prompt for overwriting required if requirements.txt already exists."
-            echo "  --generate-docker <repo>"
+            echo "      Prompt for overwriting required if requirements.txt already exists, unless forced."
+            echo "  --generate-docker <repo> [--force | -f]"
             echo "      Generates a Dockerfile, placing it in <repo>."
             echo "      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>."
-            echo "      Prompt for overwriting required if Dockerfile already exists."
+            echo "      Prompt for overwriting required if Dockerfile already exists, unless forced."
             ;;
 
         --report)
@@ -361,6 +375,11 @@ else
         --generate-reqs)
             if [ -d "$repo_dir" ]; then
                 # The logic for generating requirements.txt will be entirely handled by the Python side.
+                # This command allows forcing so we should check for that.
+                if [ "${3:-}" = "--force" ] || [ "${3:-}" = "-f" ]; then
+                    force="1"
+                fi
+
                 generate_requirements "$repo_dir"
             else
                 echo "Missing repo directory. Try again with './reqtainer.sh --generate-reqs <repo>'" >& 2
@@ -370,6 +389,11 @@ else
 
         --generate-docker)
             if [ -d "$repo_dir" ]; then
+                # Forcing is allowed.
+                if [ "${3:-}" = "--force" ] || [ "${3:-}" = "-f" ]; then
+                    force="1"
+                fi
+
                 generate_dockerfile "$repo_dir"
             else
                 echo "Missing repo directory. Try again with './reqtainer.sh --generate-docker <repo>'" >& 2
