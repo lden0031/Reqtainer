@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-8.3.5, pluggy-1.7.0 -- /home/lishen/fit2109/A3/MY-T03-04/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/lishen/fit2109/A3/MY-T03-04
+configfile: pytest.ini
+collecting ... collected 21 items
+
+tests/test_expected_outputs.py::test_check[scenario] PASSED              [  4%]
+tests/test_expected_outputs.py::test_check[edge-case-zoo] PASSED         [  9%]
+tests/test_expected_outputs.py::test_check[legacy-data-pipeline] PASSED  [ 14%]
+tests/test_expected_outputs.py::test_check[media-transcoder] PASSED      [ 19%]
+tests/test_expected_outputs.py::test_check[raw-log-parser] PASSED        [ 23%]
+tests/test_expected_outputs.py::test_check[simple-calculator] PASSED     [ 28%]
+tests/test_expected_outputs.py::test_check[web-scraper-bot] PASSED       [ 33%]
+tests/test_expected_outputs.py::test_requirements[scenario] PASSED       [ 38%]
+tests/test_expected_outputs.py::test_requirements[edge-case-zoo] PASSED  [ 42%]
+tests/test_expected_outputs.py::test_requirements[legacy-data-pipeline] PASSED [ 47%]
+tests/test_expected_outputs.py::test_requirements[media-transcoder] PASSED [ 52%]
+tests/test_expected_outputs.py::test_requirements[raw-log-parser] PASSED [ 57%]
+tests/test_expected_outputs.py::test_requirements[simple-calculator] PASSED [ 61%]
+tests/test_expected_outputs.py::test_requirements[web-scraper-bot] PASSED [ 66%]
+tests/test_expected_outputs.py::test_readme[scenario] PASSED             [ 71%]
+tests/test_expected_outputs.py::test_readme[edge-case-zoo] PASSED        [ 76%]
+tests/test_expected_outputs.py::test_readme[legacy-data-pipeline] PASSED [ 80%]
+tests/test_expected_outputs.py::test_readme[media-transcoder] PASSED     [ 85%]
+tests/test_expected_outputs.py::test_readme[raw-log-parser] PASSED       [ 90%]
+tests/test_expected_outputs.py::test_readme[simple-calculator] PASSED    [ 95%]
+tests/test_expected_outputs.py::test_readme[web-scraper-bot] PASSED      [100%]
+
+============================== 21 passed in 1.37s ==============================

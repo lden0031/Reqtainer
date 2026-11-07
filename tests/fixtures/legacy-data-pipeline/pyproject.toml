@@ -1,0 +1,9 @@
+[project]
+name = "legacy-data-pipeline"
+version = "2.4.0"
+dependencies = [
+    "sqlalchemy>=1.4.0",
+    "pandas>=1.5.0",
+    "psycopg2-binary>=2.9.0",
+    "pyarrow>=10.0.0"
+]
