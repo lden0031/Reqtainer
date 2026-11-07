@@ -607,6 +607,7 @@ t_reqs_force_short() {
 # Tests that if writing somehow fails, the script reports this error.
 t_reqs_reports_write_fail() {
     make_repo
+    echo "import requests" > "$REPO/app.py"
     mkdir -p "$REPO/requirements.txt" # Note this isn't actually a file. It'll still force a failure.
     rt --generate-reqs "$REPO" --force
     expect_status 2
