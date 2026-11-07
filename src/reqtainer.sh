@@ -227,25 +227,26 @@ generate_dockerfile() {
 
         echo "Generating Dockerfile at root of $1" >& 2
 
+        {
         # Start off with the header, with the Python version found (default 3.12).
-        echo "FROM python:$python_ver-slim" > "$docker_path"
-        echo "" >> "$docker_path"
+            echo "FROM python:$python_ver-slim"
+            echo ""
 
         # If there's any packages, we'll include the RUN line with said packages.
         # cat << EOF basically just takes whatever we write until EOF.
         # Indentation must be removed for this.
-        if [ -n "$linux_packages" ]; then
-            cat << EOF >> "$docker_path"
+            if [ -n "$linux_packages" ]; then
+                cat << EOF
 RUN apt-get update && apt-get install -y --no-install-recommends \\
     $linux_packages \\
     && apt-get clean \\
     && rm -rf /var/lib/apt/lists/*
 
 EOF
-        fi
+            fi
 
-        # Another section to add to the Dockerfile. This is essentially just boilerplate.
-        cat << EOF >> "$docker_path"
+            # Another section to add to the Dockerfile. This is essentially just boilerplate.
+            cat << EOF
 WORKDIR /app
 
 COPY requirements.txt .
@@ -256,20 +257,25 @@ COPY . .
 
 EOF
 
-        # Note if the run command is not found, we will be unable to place it here.
-        # In that case we'll leave a comment for clarification.
-        if [ -n "$python_run" ]; then
-            # python_run may contain multiple words, which we'll have to put into this list.
-            local cmd="[\"python\", \"-m\""
-            for w in $python_run; do
-                cmd+=", \"$w\""
-            done
-            echo "CMD $cmd]" >> "$docker_path"
-        else
-            echo "# Unable to resolve run command. Manual input is required." >> "$docker_path"
-            echo "# CMD [\"python\", \"-m\", <REPLACE HERE>]" >> "$docker_path"
-        fi
-
+            # Note if the run command is not found, we will be unable to place it here.
+            # In that case we'll leave a comment for clarification.
+            if [ -n "$python_run" ]; then
+                # python_run may contain multiple words, which we'll have to put into this list.
+                local cmd="[\"python\", \"-m\""
+                for w in $python_run; do
+                    cmd+=", \"$w\""
+                done
+                echo "CMD $cmd]"
+            else
+                echo "# Unable to resolve run command. Manual input is required."
+                echo "# CMD [\"python\", \"-m\", <REPLACE HERE>]"
+            fi
+        
+        } > "$docker_path" || {
+            # In case writing somehow fails (e.g. no writing permissions).
+            echo "Could not write to $docker_path" >& 2
+            return 2
+        }
         echo "Dockerfile generated." >& 2
 
     else
