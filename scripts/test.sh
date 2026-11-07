@@ -517,3 +517,35 @@ EOF
     expect_status 0
     expect_contains "$REPO/Dockerfile" 'CMD ["python", "-m", "myapp"]'
 }
+
+
+
+# --- Bash cases: --generate-docker overwriting ---
+# We will check these through the generated Dockerfile.
+
+# Disallow overwriting of Dockerfile (we will not be able to prompt it from here, so just refuse outright).
+t_docker_refuses_overwrite() {
+    make repo
+    echo "This exists." > "$REPO/Dockerfile"
+    gen_docker
+    expect_status 2
+    expect_equal "$(cat "$REPO/Dockerfile")" "This exists."
+}
+
+# Overwrites Dockerfile if forced, with --force.
+t_docker_forces_overwrite_long() {
+    make repo
+    echo "This exists." > "$REPO/Dockerfile"
+    gen_docker --force
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
+}
+
+# Overwrites Dockerfile if forced, with -f.
+t_docker_forces_overwrite_short() {
+    make repo
+    echo "This exists." > "$REPO/Dockerfile"
+    gen_docker -f
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
+}
