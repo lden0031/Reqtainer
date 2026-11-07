@@ -596,7 +596,6 @@ t_reqs_force_short() {
 }
 
 
-
 # --- Bash cases: --report ---
 # These testcases only test for the Bash side, ignoring the Python side.
 # Main testing of the Python part should have been done in pytest.
@@ -677,3 +676,80 @@ t_report_no_readme() {
     expect_contains "$OUT" "Python version: unknown"
     expect_contains "$OUT" "README.md is missing"
 }
+
+# --- Run the test cases ---
+# Set 1
+run_case "no arguments -> exit 2" t_no_args
+run_case "--help lists commands" t_help_long
+run_case "-h lists commands" t_help_short
+run_case "unknown command -> exit 2" t_unknown_command
+run_case "file path as command -> exit 2" t_file_path_as_command
+run_case "--report without repo -> exit 2" t_missing_repo_report
+run_case "--generate-reqs without repo -> exit 2" t_missing_repo_reqs
+run_case "--generate-docker without repo -> exit 2" t_missing_repo_docker
+run_case "repo doesn't exist -> exit 2" t_nonexistent_repo
+
+# Set 2
+run_case "Extract package from apt-get install" t_apt_get_install
+run_case "Extract package from apt install" t_apt_install
+run_case "Extract package with sudo prefix" t_sudo_install
+run_case "Exclude flags from package extraction" t_extraction_excludes_flags
+run_case "Extract packages from multiline install" t_extraction_multiline
+run_case "Deduplicate packages with original order" t_no_duplicates_order
+run_case "Ignore trailing after packages" t_ignore_trailing_after_packages
+run_case "Ignore packages outside code blocks" t_ignore_outside_blocks
+run_case "Omit package installation if no packages" t_no_packages
+run_case "Omit package installation if no README" t_no_readme
+
+# Set 3
+run_case "Extract Python version" t_python_version_found
+run_case "Extract first Python version found" t_first_python_version
+run_case "Ignore non Python 3.x versions" t_ignore_non_python3
+run_case "Use version 3.12 default if unfound" t_python_version_default
+run_case "Use version 3.12 default if no README" t_python_version_no_readme
+
+# Set 4
+run_case "Extract run command as single word" t_run_command_single
+run_case "Extract run command of multiple words" t_run_command_multiple_args
+run_case "Comment out run command if unfound" t_run_command_none
+run_case "Comment out run command if ambiguous" t_run_command_ambiguous
+run_case "Ignore venv/pip install/pytest as run command" t_run_command_ignore_tools
+
+# Set 5
+run_case "Refuse existing Dockerfile overwrite" t_docker_refuses_overwrite
+run_case "Force Dockerfile overwrite (--force)" t_docker_forces_overwrite_long
+run_case "Force Dockerfile overwrite (-f)" t_docker_forces_overwrite_short
+
+# Set 6
+run_case "Call Python side to create requirements.txt" t_reqs_created
+run_case "Refuse existing requirements.txt overwrite" t_reqs_refuses_overwrite
+run_case "Force requirements.txt overwrite (--force)" t_reqs_force_long
+run_case "Force requirements.txt overwrite (-f)" t_reqs_force_short
+
+# Set 7
+run_case "Report contains correct sections" t_report_sections_structure
+run_case "Report contains packages found" t_report_packages
+run_case "Report contains version found" t_report_version
+run_case "Report states unknown version (unfound)" t_report_no_version
+run_case "Report states unknown version (no README)" t_report_no_readme
+
+
+
+# --- Summary output ---
+echo ""
+echo "Bash tests: $PASSED passed, $FAILED failed"
+if [ "$FAILED" -gt 0 ]; then
+    # Print out eached failed test (if any).
+    printf '    failed: %s\n' "${FAILED_TESTS[@]}"
+fi
+
+if [ "$PYTEST_STATUS" -ne 0 ]; then
+    echo "pytest failed (exit code $PYTEST_STATUS)"
+fi
+
+if [ "$PYTEST_STATUS" -ne 0 ] || [ "$FAILED" -gt 0 ]; then
+    exit 1
+else
+    echo "All tests passed."
+    exit 0
+fi
