@@ -550,6 +550,15 @@ t_docker_forces_overwrite_short() {
     expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
 }
 
+# Tests that if writing somehow fails, the script reports this error.
+t_docker_reports_overwrite_fail() {
+    make_repo
+    mkdir -p "Dockerfile" # Note this isn't actually a file. It'll still force a failure.
+    gen_docker
+    expect_status 2
+    expect_contains "$ERR" "Could not write"
+}
+
 
 
 # --- Bash cases: --generate-reqs ---
