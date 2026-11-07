@@ -86,3 +86,8 @@ expect_not_contains() {
 expect_equal() {
     [ "$1" = "$2" ] || fail "expected '$2', got '$1'"
 }
+
+# Expects a file to not start with search string ($2) on any line. Fails otherwise.
+expect_no_line_starting() {
+    ! grep -q "^$2" "$1" || fail "expected no line starting with '$2' in $(basename "$1")"
+}
