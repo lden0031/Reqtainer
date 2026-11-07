@@ -5,6 +5,7 @@
 venv/
 .pytest_cache/
 *.egg-info/
+.test-tmp.*/
 
 .git
 .gitignore
