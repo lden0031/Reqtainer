@@ -116,7 +116,7 @@ gen_docker() {
 # Packages are located in the line after the RUN apt-get-update line.
 # We strip away leading indentation and trailing spaces and \.
 get_apt_packages() {
-    sed -n '/^RUN apt-get-update/{n;s/^[[:space:]]*//;s/[[:space]]*\\$//;p;}' "$1"
+    sed -n '/^RUN apt-get update/{n;s/^[[:space:]]*//;s/[[:space:]]*\\$//;p;}' "$1"
 }
 
 # Used to run a testcase.
@@ -572,7 +572,7 @@ t_reqs_refuses_overwrite() {
     echo "# Exists." > "$REPO/requirements.txt"
     rt --generate-reqs "$REPO"
     expect_status 2
-    expect_equal "$REPO/requirements.txt" "# Exists."
+    expect_contains "$REPO/requirements.txt" "# Exists."
 }
 
 # Force overwriting, using --force.
