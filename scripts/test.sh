@@ -7,7 +7,7 @@ REQTAINER="${REQTAINER:-$ROOT/src/reqtainer.sh}"
 PYTHON="${PYTHON:-python3}"
 
 # Temporary directory for testing and cleanup after.
-TEMP_ROOT="$(mktemp -d)"
+TEMP_ROOT="$(mktemp -d "$ROOT/.test-tmp.XXXXXX")"
 trap '[[ -d "$TEMP_ROOT" ]] && rm -rf "$TEMP_ROOT"' EXIT
 
 
