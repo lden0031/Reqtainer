@@ -434,3 +434,86 @@ t_python_version_no_readme() {
     expect_status 0
     expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
 }
+
+
+
+# --- Bash cases: README Python run command extraction ---
+# We will check these through the generated Dockerfile.
+
+# Extract the run command and have it in the Dockerfile.
+t_run_command_single() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+python -m myapp
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_contains "$REPO/Dockerfile" 'CMD ["python", "-m", "myapp"]'
+}
+
+# Extract the run command (with arguments) and have it in the Dockerfile.
+t_run_command_multiple_args() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+python -m myapp --input input
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_contains "$REPO/Dockerfile" 'CMD ["python", "-m", "myapp", "--input", "input"]'
+}
+
+# No run command should leave a comment (instead of a CMD) in the Dockerfile.
+t_run_command_none() {
+    make_repo
+    write_readme << 'EOF'
+# There's nothing here?!
+EOF
+    gen_docker
+    expect_status 0
+    expect_no_line_starting "$REPO/Dockerfile" "CMD"
+    expect_contains "$REPO/Dockerfile" "# CMD"
+}
+
+# Multiple run commands should leave a comment (instead of a CMD) in the Dockerfile.
+t_run_command_ambiguous() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+python -m myapp.server
+```
+
+```bash
+python -m myapp.worker
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_no_line_starting "$REPO/Dockerfile" "CMD"
+    expect_contains "$REPO/Dockerfile" "# CMD"
+}
+
+# Ignore venv, pip install and pytest.
+t_run_command_ignore_tools() {
+make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+python3.12 -m venv .venv
+source venv/bin/activate
+
+python3.12 -m pip install -r requirements.txt
+python3.12 -m pytest
+python3.12 -m myapp
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_contains "$REPO/Dockerfile" 'CMD ["python", "-m", "myapp"]'
+}
