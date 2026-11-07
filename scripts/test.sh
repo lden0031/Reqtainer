@@ -554,7 +554,7 @@ t_docker_forces_overwrite_short() {
 t_docker_reports_write_fail() {
     make_repo
     mkdir -p "$REPO/Dockerfile" # Note this isn't actually a file. It'll still force a failure.
-    gen_docker
+    gen_docker --force
     expect_status 2
     expect_contains "$ERR" "Could not write"
 }
@@ -602,6 +602,14 @@ t_reqs_force_short() {
     rt --generate-reqs "$REPO" -f
     expect_status 0
     expect_contains "$REPO/requirements.txt" "requests"
+}
+
+# Tests that if writing somehow fails, the script reports this error.
+t_reqs_reports_write_fail() {
+    make_repo
+    mkdir -p "$REPO/requirements.txt" # Note this isn't actually a file. It'll still force a failure.
+    rt --generate-reqs "$REPO" --force
+    expect_status 2
 }
 
 
@@ -728,13 +736,14 @@ run_case "Ignore venv/pip install/pytest as run command" t_run_command_ignore_to
 run_case "Refuse existing Dockerfile overwrite" t_docker_refuses_overwrite
 run_case "Force Dockerfile overwrite (--force)" t_docker_forces_overwrite_long
 run_case "Force Dockerfile overwrite (-f)" t_docker_forces_overwrite_short
-run_case "Dockerfile reports write failure" t_docker_reports_write_fail
+run_case "Dockerfile generator reports write failure" t_docker_reports_write_fail
 
 # Set 6
 run_case "Call Python side to create requirements.txt" t_reqs_created
 run_case "Refuse existing requirements.txt overwrite" t_reqs_refuses_overwrite
 run_case "Force requirements.txt overwrite (--force)" t_reqs_force_long
 run_case "Force requirements.txt overwrite (-f)" t_reqs_force_short
+run_case "requirements.txt generator reports write failure" t_reqs_reports_write_fail
 
 # Set 7
 run_case "Report contains correct sections" t_report_sections_structure
