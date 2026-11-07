@@ -62,6 +62,7 @@ rt() {
 # Below are some helper functions for what's basically assertions.
 
 # Record a failed check for the current case, with the message being the input to this function.
+# Note that CASE_OK = 1 means a fail, 0 means a pass.
 fail() {
     CASE_OK="1"
     CASE_MSG+=" $1"$'\n'
@@ -90,4 +91,54 @@ expect_equal() {
 # Expects a file to not start with search string ($2) on any line. Fails otherwise.
 expect_no_line_starting() {
     ! grep -q "^$2" "$1" || fail "expected no line starting with '$2' in $(basename "$1")"
+}
+
+# Helper functions for setup.
+
+# Sets up an empty repo for the current case. Path is stored as a global variable defined earlier.
+make_repo() {
+    REPO="$CASE_DIR/repo"
+    mkdir -p "$REPO"
+}
+
+# Writes the README.md for the repo.
+# Captures input from stdin, pair this with a heredoc (<<) for input.
+write_readme() {
+    cat > "$REPO/README.md"
+}
+
+# Makes reqtainer generate the Dockerfile on the current repo.
+gen_docker() {
+    rt --generate-docker "$REPO" "$@"
+}
+
+# Gets the packages in a generated Dockerfile ($1).
+# Packages are located in the line after the RUN apt-get-update line.
+# We strip away leading indentation and trailing spaces and \.
+get_apt_packages() {
+    sed -n '/^RUN apt-get-update/{n;s/^[[:space:]]*//;s/[[:space]]*\\$//;p;}' "$1"
+}
+
+# Used to run a testcase.
+# First argument should be the name of the testcase, remaining should be test functions.
+# Test functions will mutate global variables, which will then be checked.
+run_case() {
+    local name="$1"
+    shift # $1 gets discarded, $2 becomes $1 etc.
+    CASE_OK=0
+    CASE_MSG=""
+    CASE_DIR="$TEMP_ROOT/case_$((PASSED + FAILED))"
+    mkdir -p "$CASE_DIR"
+
+    "$@" # Execute the rest of the arguments (excluding the name).
+
+    if [ "$CASE_OK" -eq 0 ]; then
+        echo "PASS  $name"
+        PASSED=$((PASSED + 1))
+    else
+        echo "FAIL  $name"
+        printf '%s' "$CASE_MSG"
+        FAILED=$((FAILED + 1))
+        FAILED_TESTS+=("$name")
+    fi
 }
