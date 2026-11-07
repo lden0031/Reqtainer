@@ -142,3 +142,75 @@ run_case() {
         FAILED_TESTS+=("$name")
     fi
 }
+
+
+
+# --- Bash cases: Arguments and input validation ---
+# These represent testcases (prefix t_).
+
+# Run reqtainer with no arguments. We expect exit 2 to be called.
+t_no_args() {
+    rt
+    expect_status 2
+}
+
+# Run with --help. We expect all commands to be specified.
+t_help_long() {
+    rt --help
+    expect_status 0
+    expect_contains "$OUT" "--report"
+    expect_contains "$OUT" "--generate-reqs"
+    expect_contains "$OUT" "--generate-docker"
+}
+
+# Run with -h. We also expect all commands to be specified.
+t_help_short() {
+    rt -h
+    expect_status 0
+    expect_contains "$OUT" "--report"
+    expect_contains "$OUT" "--generate-reqs"
+    expect_contains "$OUT" "--generate-docker"
+}
+
+# Run with an unsupported (unknown) command.
+t_unknown_command() {
+    rt --HELPME
+    expect_status 2
+    expect_contains "$ERR" "Unknown command"
+}
+
+# Run with a file path as command (invalid).
+t_file_path_as_command() {
+    touch "$CASE_DIR/something"
+    rt "$CASE_DIR/something"
+    expect_status 2
+    expect_contains "$ERR" "not a file path"
+}
+
+# Report without an input repo.
+t_missing_repo_report() {
+    rt --report
+    expect_status 2
+    expect_contains "$ERR" "Missing repo"
+}
+
+# Generate requirements without an input repo.
+t_missing_repo_reqs() {
+    rt --generate-reqs
+    expect_status 2
+    expect_contains "$ERR" "Missing repo"
+}
+
+# Generate Dockerfile without an input repo.
+t_missing_repo_docker() {
+    rt --generate-docker
+    expect_status 2
+    expect_contains "$ERR" "Missing repo"
+}
+
+# Report with a repo path, but that repo doesn't exist.
+t_nonexistent_repo() {
+    rt --report "$CASE_DIR/nonexistent"
+    expect_status 2
+    expect_contains "$ERR" "Missing repo"
+}
