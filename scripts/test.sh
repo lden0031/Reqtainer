@@ -214,3 +214,154 @@ t_nonexistent_repo() {
     expect_status 2
     expect_contains "$ERR" "Missing repo"
 }
+
+
+
+# --- Bash cases: README apt package extraction ---
+# We will check these through the generated Dockerfile.
+
+# We expect the Dockerfile to have the file package listed.
+t_apt_get_install() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+apt-get install file
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "file"
+}
+
+# We expect the Dockerfile to have the curl package listed. Extraction should allow apt as well instead of just apt-get.
+t_apt_install() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+apt install curl
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "curl"
+}
+
+# Extraction should not ignore sudo apt(-get) install.
+t_sudo_install() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+sudo apt install curl
+sudo apt-get install file
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "curl file"
+}
+
+# Extraction should exclude flags (e.g. -y).
+t_extraction_excludes_flags() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+apt-get install -y --no-install-recommends git
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "git"
+}
+
+# Extraction should handle packages placed across multiple lines (separated by \).
+t_extraction_multiline() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+apt-get update && apt-get install -y \
+    ffmpeg \
+    libsm6
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "ffmpeg libsm6"
+}
+
+# Extraction should deduplicate packages and preserve original order.
+t_no_duplicates_order() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+apt-get install git file
+```
+
+And another one...
+```bash
+apt-get install curl file
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "git file curl"
+}
+
+# Extraction should ignore subsequent commands and comments (after package(s)) on the same line.
+t_ignore_trailing_after_packages() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+apt-get install git file && echo done
+apt-get install curl # needed for downloads!
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "git file curl"
+}
+
+# Extraction should ignore packages outside code blocks.
+t_ignore_outside_blocks() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+# apt-get install file
+# Should ignore above.
+```bash
+apt-get install git
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(get_apt_packages "$REPO/Dockerfile")" "git"
+}
+
+# No packages should lead to the Dockerfile not having installing system packages.
+t_no_packages() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+echo SURPRISE
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_no_line_starting "$REPO/Dockerfile" "RUN apt-get"
+}
+
+# No README should still generate a Dockerfile w/o installing system packages.
+t_no_readme() {
+    make_repo
+    gen_docker
+    expect_status 0
+    expect_no_line_starting "$REPO/Dockerfile" "RUN apt-get"
+    expect_contains "$ERR" "README.md missing"
+}
