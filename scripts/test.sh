@@ -594,3 +594,86 @@ t_reqs_force_short() {
     expect_status 0
     expect_contains "$REPO/requirements.txt" "requests"
 }
+
+
+
+# --- Bash cases: --report ---
+# These testcases only test for the Bash side, ignoring the Python side.
+# Main testing of the Python part should have been done in pytest.
+
+# Output should contain a README REQUIREMENTS and PYTHON PACKAGES section.
+t_report_sections_structure() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "requests" > "$REPO/requirements.txt"
+
+    rt --report "$REPO"
+    expect_status 0
+    expect_contains "$OUT" "README REQUIREMENTS"
+    expect_contains "$OUT" "Python version: unknown"
+    expect_contains "$OUT" "PYTHON PACKAGES"
+}
+
+# Output should correctly report the packages found.
+t_report_packages() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "requests" > "$REPO/requirements.txt"
+    write_readme << 'EOF'
+# Demo
+```bash
+apt-get install -y file curl git
+```
+EOF
+
+    rt --report "$REPO"
+    expect_status 0
+    expect_contains "$OUT" "Found: file, curl, git (3 found)"
+}
+
+# Output should report the Python version.
+t_report_version() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "requests" > "$REPO/requirements.txt"
+    write_readme << 'EOF'
+# Demo
+```bash
+python3.13 -m pytest
+```
+EOF
+
+    rt --report "$REPO"
+    expect_status 0
+    expect_contains "$OUT" "Python version: 3.13"
+}
+
+# Output should report the Python version couldn't be found.
+t_report_no_version() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "requests" > "$REPO/requirements.txt"
+    write_readme << 'EOF'
+# Demo
+```bash
+python3 -m pytest
+```
+EOF
+
+    rt --report "$REPO"
+    expect_status 0
+    expect_contains "$OUT" "Python version: unknown"
+    expect_contains "$OUT" "Could not be found from README.md"
+}
+
+# Output should indicate there's no README.
+t_report_no_readme() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "requests" > "$REPO/requirements.txt"
+
+    rt --report "$REPO"
+    expect_status 0
+    expect_contains "$OUT" "Python version: unknown"
+    expect_contains "$OUT" "README.md is missing"
+}
