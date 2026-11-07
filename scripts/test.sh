@@ -18,7 +18,7 @@ trap '[[ -d "$TEMP_ROOT" ]] && rm -rf "$TEMP_ROOT"' EXIT
 source "$TEMP_ROOT/venv/bin/activate"
 
 echo "Installing pytest..."
-if ! "$PYTHON" -m pip install --quiet pytest==8.3.5; then
+if ! "$PYTHON" -m pip install --quiet --disable-pip-version-check pytest==8.3.5; then
     echo "Could not install pytest==8.3.5" >& 2
     exit 1
 fi
