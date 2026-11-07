@@ -365,3 +365,72 @@ t_no_readme() {
     expect_no_line_starting "$REPO/Dockerfile" "RUN apt-get"
     expect_contains "$ERR" "README.md missing"
 }
+
+
+
+# --- Bash cases: README Python version extraction ---
+# We will check these through the generated Dockerfile.
+
+# Extraction should get the Python version from README.
+t_python_version_found() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+Requires Python 3.9 because I like it.
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.9-slim"
+}
+
+# In case of multiple versions, take the first one.
+t_first_python_version() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+this one actually needs python 3.11 i just keep forgetting to update that codeblock
+```bash
+python3.12 -m pytest
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.11-slim"
+}
+
+# Ignore Python versions that aren't 3. This should default to 3.12.
+t_ignore_non_python3() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+I long to see the release of Python 4.0.
+```bash
+python2.1 -m pytest
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
+}
+
+# No explicit version stated, must default to 3.12.
+t_python_version_default() {
+    make_repo
+    write_readme << 'EOF'
+# Demo
+```bash
+python3 -m pytest
+```
+EOF
+    gen_docker
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
+}
+
+# Missing README, must default to 3.12.
+t_python_version_no_readme() {
+    make_repo
+    gen_docker
+    expect_status 0
+    expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
+}
