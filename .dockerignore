@@ -2,7 +2,7 @@
 **/*.pyc
 **/.DS_Store
 **/.venv/
-venv/
+**/venv/
 .pytest_cache/
 *.egg-info/
 .test-tmp.*/
