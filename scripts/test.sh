@@ -525,7 +525,7 @@ EOF
 
 # Disallow overwriting of Dockerfile (we will not be able to prompt it from here, so just refuse outright).
 t_docker_refuses_overwrite() {
-    make repo
+    make_repo
     echo "This exists." > "$REPO/Dockerfile"
     gen_docker
     expect_status 2
@@ -534,7 +534,7 @@ t_docker_refuses_overwrite() {
 
 # Overwrites Dockerfile if forced, with --force.
 t_docker_forces_overwrite_long() {
-    make repo
+    make_repo
     echo "This exists." > "$REPO/Dockerfile"
     gen_docker --force
     expect_status 0
@@ -543,9 +543,54 @@ t_docker_forces_overwrite_long() {
 
 # Overwrites Dockerfile if forced, with -f.
 t_docker_forces_overwrite_short() {
-    make repo
+    make_repo
     echo "This exists." > "$REPO/Dockerfile"
     gen_docker -f
     expect_status 0
     expect_equal "$(head -n 1 "$REPO/Dockerfile")" "FROM python:3.12-slim"
+}
+
+
+
+# --- Bash cases: --generate-reqs ---
+# This acts as a wrapper to call the Python side of the tool.
+# Main testing of this should have been done in pytest, so these will be less exhaustive.
+
+# requirements.txt should contain the package listed in the import.
+t_reqs_created() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    rt --generate-reqs "$REPO"
+    expect_status 0
+    expect_contains "$REPO/requirements.txt" "requests"
+}
+
+# Disallow overwriting of requirements.txt. No prompting, so just refuse.
+t_reqs_refuses_overwrite() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "# Exists." > "$REPO/requirements.txt"
+    rt --generate-reqs "$REPO"
+    expect_status 2
+    expect_equal "$REPO/requirements.txt" "# Exists."
+}
+
+# Force overwriting, using --force.
+t_reqs_force_long() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "# Exists." > "$REPO/requirements.txt"
+    rt --generate-reqs "$REPO" --force
+    expect_status 0
+    expect_contains "$REPO/requirements.txt" "requests"
+}
+
+# Force overwriting, using -f.
+t_reqs_force_short() {
+    make_repo
+    echo "import requests" > "$REPO/app.py"
+    echo "# Exists." > "$REPO/requirements.txt"
+    rt --generate-reqs "$REPO" -f
+    expect_status 0
+    expect_contains "$REPO/requirements.txt" "requests"
 }
