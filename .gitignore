@@ -6,3 +6,4 @@ venv/
 *.egg-info/
 demo-output/
 .test-tmp.*/
+.pytest-tmp/
