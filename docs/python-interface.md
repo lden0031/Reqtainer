@@ -3,8 +3,9 @@
 The Bash `reqtainer` script calls the Python side as:
 
 ```bash
-PYTHONPATH="$REQTAINER_HOME/src" python3 -m reqtainer <command> <repo> [options]
+PYTHONPATH="$REQTAINER_HOME" python3 -m reqtainer <command> <repo> [options]
 ```
+(`REQTAINER_HOME` is the folder that contains `reqtainer.sh`, i.e. `src/`. From the repository root, this is `PYTHONPATH=src`.)
 
 Python 3.12 standard library only; nothing to install at run time.
 
