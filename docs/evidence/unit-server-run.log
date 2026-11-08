@@ -1,0 +1,1562 @@
+Script started on 2026-11-08 13:40:15+11:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="76" LINES="41"]
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ date
+Sun Nov  8 01:41:03 PM AEDT 2026
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ host n[K[Kname
+fit2109s2.rep.monash.edu
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ python3.12 --version
+Python 3.12.3
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ bash --version | head -1
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ docker --version
+Docker version 29.9.3, build 5457199
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ ls
+[0m[01;34m'Assignment 1'[0m       [01;34mfit2109[0m       [01;34mlden0031[0m       reqtainer-unit-server.log
+[01;31m'Assignment 1.zip'[0m   [01;31mfit2109.zip[0m   [01;31mlden0031.zip[0m
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ git [K[K[K[Kgit clone https://git.infotech.monash.edu/fit2109/fit2109-s2-2026/group-assignment/MY-T03-04.git reqtainer-src
+Cloning into 'reqtainer-src'...
+Username for 'https://git.infotech.monash.edu': lden0031
+Password for 'https://lden0031@git.infotech.monash.edu': 
+remote: Enumerating objects: 676, done.[K
+remote: Counting objects:   0% (1/569)[Kremote: Counting objects:   1% (6/569)[Kremote: Counting objects:   2% (12/569)[Kremote: Counting objects:   3% (18/569)[Kremote: Counting objects:   4% (23/569)[Kremote: Counting objects:   5% (29/569)[Kremote: Counting objects:   6% (35/569)[Kremote: Counting objects:   7% (40/569)[Kremote: Counting objects:   8% (46/569)[Kremote: Counting objects:   9% (52/569)[Kremote: Counting objects:  10% (57/569)[Kremote: Counting objects:  11% (63/569)[Kremote: Counting objects:  12% (69/569)[Kremote: Counting objects:  13% (74/569)[Kremote: Counting objects:  14% (80/569)[Kremote: Counting objects:  15% (86/569)[Kremote: Counting objects:  16% (92/569)[Kremote: Counting objects:  17% (97/569)[Kremote: Counting objects:  18% (103/569)[Kremote: Counting objects:  19% (109/569)[Kremote: Counting objects:  20% (114/569)[Kremote: Counting objects:  21% (120/569)[Kremote: Counting objects:  22% (126/569)[Kremote: Counting objects:  23% (131/569)[Kremote: Counting objects:  24% (137/569)[Kremote: Counting objects:  25% (143/569)[Kremote: Counting objects:  26% (148/569)[Kremote: Counting objects:  27% (154/569)[Kremote: Counting objects:  28% (160/569)[Kremote: Counting objects:  29% (166/569)[Kremote: Counting objects:  30% (171/569)[Kremote: Counting objects:  31% (177/569)[Kremote: Counting objects:  32% (183/569)[Kremote: Counting objects:  33% (188/569)[Kremote: Counting objects:  34% (194/569)[Kremote: Counting objects:  35% (200/569)[Kremote: Counting objects:  36% (205/569)[Kremote: Counting objects:  37% (211/569)[Kremote: Counting objects:  38% (217/569)[Kremote: Counting objects:  39% (222/569)[Kremote: Counting objects:  40% (228/569)[Kremote: Counting objects:  41% (234/569)[Kremote: Counting objects:  42% (239/569)[Kremote: Counting objects:  43% (245/569)[Kremote: Counting objects:  44% (251/569)[Kremote: Counting objects:  45% (257/569)[Kremote: Counting objects:  46% (262/569)[Kremote: Counting objects:  47% (268/569)[Kremote: Counting objects:  48% (274/569)[Kremote: Counting objects:  49% (279/569)[Kremote: Counting objects:  50% (285/569)[Kremote: Counting objects:  51% (291/569)[Kremote: Counting objects:  52% (296/569)[Kremote: Counting objects:  53% (302/569)[Kremote: Counting objects:  54% (308/569)[Kremote: Counting objects:  55% (313/569)[Kremote: Counting objects:  56% (319/569)[Kremote: Counting objects:  57% (325/569)[Kremote: Counting objects:  58% (331/569)[Kremote: Counting objects:  59% (336/569)[Kremote: Counting objects:  60% (342/569)[Kremote: Counting objects:  61% (348/569)[Kremote: Counting objects:  62% (353/569)[Kremote: Counting objects:  63% (359/569)[Kremote: Counting objects:  64% (365/569)[Kremote: Counting objects:  65% (370/569)[Kremote: Counting objects:  66% (376/569)[Kremote: Counting objects:  67% (382/569)[Kremote: Counting objects:  68% (387/569)[Kremote: Counting objects:  69% (393/569)[Kremote: Counting objects:  70% (399/569)[Kremote: Counting objects:  71% (404/569)[Kremote: Counting objects:  72% (410/569)[Kremote: Counting objects:  73% (416/569)[Kremote: Counting objects:  74% (422/569)[Kremote: Counting objects:  75% (427/569)[Kremote: Counting objects:  76% (433/569)[Kremote: Counting objects:  77% (439/569)[Kremote: Counting objects:  78% (444/569)[Kremote: Counting objects:  79% (450/569)[Kremote: Counting objects:  80% (456/569)[Kremote: Counting objects:  81% (461/569)[Kremote: Counting objects:  82% (467/569)[Kremote: Counting objects:  83% (473/569)[Kremote: Counting objects:  84% (478/569)[Kremote: Counting objects:  85% (484/569)[Kremote: Counting objects:  86% (490/569)[Kremote: Counting objects:  87% (496/569)[Kremote: Counting objects:  88% (501/569)[Kremote: Counting objects:  89% (507/569)[Kremote: Counting objects:  90% (513/569)[Kremote: Counting objects:  91% (518/569)[Kremote: Counting objects:  92% (524/569)[Kremote: Counting objects:  93% (530/569)[Kremote: Counting objects:  94% (535/569)[Kremote: Counting objects:  95% (541/569)[Kremote: Counting objects:  96% (547/569)[Kremote: Counting objects:  97% (552/569)[Kremote: Counting objects:  98% (558/569)[Kremote: Counting objects:  99% (564/569)[Kremote: Counting objects: 100% (569/569)[Kremote: Counting objects: 100% (569/569), done.[K
+remote: Compressing objects:   0% (1/554)[Kremote: Compressing objects:   1% (6/554)[Kremote: Compressing objects:   2% (12/554)[Kremote: Compressing objects:   3% (17/554)[Kremote: Compressing objects:   4% (23/554)[Kremote: Compressing objects:   5% (28/554)[Kremote: Compressing objects:   6% (34/554)[Kremote: Compressing objects:   7% (39/554)[Kremote: Compressing objects:   8% (45/554)[Kremote: Compressing objects:   9% (50/554)[Kremote: Compressing objects:  10% (56/554)[Kremote: Compressing objects:  11% (61/554)[Kremote: Compressing objects:  12% (67/554)[Kremote: Compressing objects:  13% (73/554)[Kremote: Compressing objects:  14% (78/554)[Kremote: Compressing objects:  15% (84/554)[Kremote: Compressing objects:  16% (89/554)[Kremote: Compressing objects:  17% (95/554)[Kremote: Compressing objects:  18% (100/554)[Kremote: Compressing objects:  19% (106/554)[Kremote: Compressing objects:  20% (111/554)[Kremote: Compressing objects:  21% (117/554)[Kremote: Compressing objects:  22% (122/554)[Kremote: Compressing objects:  23% (128/554)[Kremote: Compressing objects:  24% (133/554)[Kremote: Compressing objects:  25% (139/554)[Kremote: Compressing objects:  26% (145/554)[Kremote: Compressing objects:  27% (150/554)[Kremote: Compressing objects:  28% (156/554)[Kremote: Compressing objects:  29% (161/554)[Kremote: Compressing objects:  30% (167/554)[Kremote: Compressing objects:  31% (172/554)[Kremote: Compressing objects:  32% (178/554)[Kremote: Compressing objects:  33% (183/554)[Kremote: Compressing objects:  34% (189/554)[Kremote: Compressing objects:  35% (194/554)[Kremote: Compressing objects:  36% (200/554)[Kremote: Compressing objects:  37% (205/554)[Kremote: Compressing objects:  38% (211/554)[Kremote: Compressing objects:  39% (217/554)[Kremote: Compressing objects:  40% (222/554)[Kremote: Compressing objects:  41% (228/554)[Kremote: Compressing objects:  42% (233/554)[Kremote: Compressing objects:  43% (239/554)[Kremote: Compressing objects:  44% (244/554)[Kremote: Compressing objects:  45% (250/554)[Kremote: Compressing objects:  46% (255/554)[Kremote: Compressing objects:  47% (261/554)[Kremote: Compressing objects:  48% (266/554)[Kremote: Compressing objects:  49% (272/554)[Kremote: Compressing objects:  50% (277/554)[Kremote: Compressing objects:  51% (283/554)[Kremote: Compressing objects:  52% (289/554)[Kremote: Compressing objects:  53% (294/554)[Kremote: Compressing objects:  54% (300/554)[Kremote: Compressing objects:  55% (305/554)[Kremote: Compressing objects:  56% (311/554)[Kremote: Compressing objects:  57% (316/554)[Kremote: Compressing objects:  58% (322/554)[Kremote: Compressing objects:  59% (327/554)[Kremote: Compressing objects:  60% (333/554)[Kremote: Compressing objects:  61% (338/554)[Kremote: Compressing objects:  62% (344/554)[Kremote: Compressing objects:  63% (350/554)[Kremote: Compressing objects:  64% (355/554)[Kremote: Compressing objects:  65% (361/554)[Kremote: Compressing objects:  66% (366/554)[Kremote: Compressing objects:  67% (372/554)[Kremote: Compressing objects:  68% (377/554)[Kremote: Compressing objects:  69% (383/554)[Kremote: Compressing objects:  70% (388/554)[Kremote: Compressing objects:  71% (394/554)[Kremote: Compressing objects:  72% (399/554)[Kremote: Compressing objects:  73% (405/554)[Kremote: Compressing objects:  74% (410/554)[Kremote: Compressing objects:  75% (416/554)[Kremote: Compressing objects:  76% (422/554)[Kremote: Compressing objects:  77% (427/554)[Kremote: Compressing objects:  78% (433/554)[Kremote: Compressing objects:  79% (438/554)[Kremote: Compressing objects:  80% (444/554)[Kremote: Compressing objects:  81% (449/554)[Kremote: Compressing objects:  82% (455/554)[Kremote: Compressing objects:  83% (460/554)[Kremote: Compressing objects:  84% (466/554)[Kremote: Compressing objects:  85% (471/554)[Kremote: Compressing objects:  86% (477/554)[Kremote: Compressing objects:  87% (482/554)[Kremote: Compressing objects:  88% (488/554)[Kremote: Compressing objects:  89% (494/554)[Kremote: Compressing objects:  90% (499/554)[Kremote: Compressing objects:  91% (505/554)[Kremote: Compressing objects:  92% (510/554)[Kremote: Compressing objects:  93% (516/554)[Kremote: Compressing objects:  94% (521/554)[Kremote: Compressing objects:  95% (527/554)[Kremote: Compressing objects:  96% (532/554)[Kremote: Compressing objects:  97% (538/554)[Kremote: Compressing objects:  98% (543/554)[Kremote: Compressing objects:  99% (549/554)[Kremote: Compressing objects: 100% (554/554)[Kremote: Compressing objects: 100% (554/554), done.[K
+Receiving objects:   0% (1/676)Receiving objects:   1% (7/676)Receiving objects:   2% (14/676)Receiving objects:   3% (21/676)Receiving objects:   4% (28/676)Receiving objects:   5% (34/676)Receiving objects:   6% (41/676)Receiving objects:   7% (48/676)Receiving objects:   8% (55/676)Receiving objects:   9% (61/676)Receiving objects:  10% (68/676)Receiving objects:  11% (75/676)Receiving objects:  12% (82/676)Receiving objects:  13% (88/676)Receiving objects:  14% (95/676)Receiving objects:  15% (102/676)Receiving objects:  16% (109/676)Receiving objects:  17% (115/676)Receiving objects:  18% (122/676)Receiving objects:  19% (129/676)Receiving objects:  20% (136/676)Receiving objects:  21% (142/676)Receiving objects:  22% (149/676)Receiving objects:  23% (156/676)Receiving objects:  24% (163/676)Receiving objects:  25% (169/676)Receiving objects:  26% (176/676)Receiving objects:  27% (183/676)Receiving objects:  28% (190/676)Receiving objects:  29% (197/676)Receiving objects:  30% (203/676)Receiving objects:  31% (210/676)Receiving objects:  32% (217/676)Receiving objects:  33% (224/676)Receiving objects:  34% (230/676)Receiving objects:  35% (237/676)Receiving objects:  36% (244/676)Receiving objects:  37% (251/676)Receiving objects:  38% (257/676)Receiving objects:  39% (264/676)Receiving objects:  40% (271/676)Receiving objects:  41% (278/676)Receiving objects:  42% (284/676)Receiving objects:  43% (291/676)Receiving objects:  44% (298/676)Receiving objects:  45% (305/676)Receiving objects:  46% (311/676)Receiving objects:  47% (318/676)Receiving objects:  48% (325/676)Receiving objects:  49% (332/676)Receiving objects:  50% (338/676)Receiving objects:  51% (345/676)Receiving objects:  52% (352/676)Receiving objects:  53% (359/676)Receiving objects:  54% (366/676)Receiving objects:  55% (372/676)Receiving objects:  56% (379/676)Receiving objects:  57% (386/676)Receiving objects:  58% (393/676)Receiving objects:  59% (399/676)Receiving objects:  60% (406/676)Receiving objects:  61% (413/676)Receiving objects:  62% (420/676)Receiving objects:  63% (426/676)Receiving objects:  64% (433/676)Receiving objects:  65% (440/676)Receiving objects:  66% (447/676)Receiving objects:  67% (453/676)Receiving objects:  68% (460/676)Receiving objects:  69% (467/676)Receiving objects:  70% (474/676)Receiving objects:  71% (480/676)Receiving objects:  72% (487/676)Receiving objects:  73% (494/676)Receiving objects:  74% (501/676)Receiving objects:  75% (507/676)Receiving objects:  76% (514/676)Receiving objects:  77% (521/676)Receiving objects:  78% (528/676)Receiving objects:  79% (535/676)Receiving objects:  80% (541/676)Receiving objects:  81% (548/676)Receiving objects:  82% (555/676)Receiving objects:  83% (562/676)Receiving objects:  84% (568/676)remote: Total 676 (delta 278), reused 0 (delta 0), pack-reused 107 (from 1)[K
+Receiving objects:  85% (575/676)Receiving objects:  86% (582/676)Receiving objects:  87% (589/676)Receiving objects:  88% (595/676)Receiving objects:  89% (602/676)Receiving objects:  90% (609/676)Receiving objects:  91% (616/676)Receiving objects:  92% (622/676)Receiving objects:  93% (629/676)Receiving objects:  94% (636/676)Receiving objects:  95% (643/676)Receiving objects:  96% (649/676)Receiving objects:  97% (656/676)Receiving objects:  98% (663/676)Receiving objects:  99% (670/676)Receiving objects: 100% (676/676)Receiving objects: 100% (676/676), 197.37 KiB | 1.19 MiB/s, done.
+Resolving deltas:   0% (0/318)Resolving deltas:   1% (4/318)Resolving deltas:   2% (7/318)Resolving deltas:   3% (10/318)Resolving deltas:   4% (13/318)Resolving deltas:   5% (16/318)Resolving deltas:   6% (21/318)Resolving deltas:   7% (23/318)Resolving deltas:   8% (27/318)Resolving deltas:   9% (29/318)Resolving deltas:  10% (32/318)Resolving deltas:  11% (35/318)Resolving deltas:  12% (39/318)Resolving deltas:  13% (43/318)Resolving deltas:  14% (46/318)Resolving deltas:  15% (49/318)Resolving deltas:  16% (51/318)Resolving deltas:  17% (55/318)Resolving deltas:  18% (59/318)Resolving deltas:  20% (64/318)Resolving deltas:  21% (67/318)Resolving deltas:  22% (70/318)Resolving deltas:  23% (74/318)Resolving deltas:  24% (79/318)Resolving deltas:  25% (80/318)Resolving deltas:  26% (84/318)Resolving deltas:  27% (86/318)Resolving deltas:  28% (90/318)Resolving deltas:  29% (94/318)Resolving deltas:  30% (97/318)Resolving deltas:  31% (99/318)Resolving deltas:  32% (103/318)Resolving deltas:  33% (105/318)Resolving deltas:  34% (109/318)Resolving deltas:  36% (115/318)Resolving deltas:  37% (118/318)Resolving deltas:  38% (121/318)Resolving deltas:  39% (127/318)Resolving deltas:  40% (128/318)Resolving deltas:  41% (131/318)Resolving deltas:  42% (134/318)Resolving deltas:  43% (137/318)Resolving deltas:  44% (140/318)Resolving deltas:  45% (145/318)Resolving deltas:  46% (147/318)Resolving deltas:  47% (150/318)Resolving deltas:  49% (157/318)Resolving deltas:  50% (159/318)Resolving deltas:  51% (164/318)Resolving deltas:  52% (166/318)Resolving deltas:  54% (172/318)Resolving deltas:  55% (177/318)Resolving deltas:  56% (179/318)Resolving deltas:  57% (182/318)Resolving deltas:  58% (185/318)Resolving deltas:  59% (188/318)Resolving deltas:  60% (191/318)Resolving deltas:  61% (194/318)Resolving deltas:  62% (198/318)Resolving deltas:  63% (202/318)Resolving deltas:  64% (204/318)Resolving deltas:  65% (207/318)Resolving deltas:  66% (210/318)Resolving deltas:  67% (214/318)Resolving deltas:  69% (220/318)Resolving deltas:  70% (224/318)Resolving deltas:  71% (226/318)Resolving deltas:  72% (229/318)Resolving deltas:  73% (233/318)Resolving deltas:  74% (236/318)Resolving deltas:  75% (239/318)Resolving deltas:  76% (242/318)Resolving deltas:  77% (245/318)Resolving deltas:  79% (253/318)Resolving deltas:  80% (256/318)Resolving deltas:  81% (258/318)Resolving deltas:  82% (262/318)Resolving deltas:  83% (264/318)Resolving deltas:  84% (268/318)Resolving deltas:  85% (272/318)Resolving deltas:  86% (274/318)Resolving deltas:  87% (277/318)Resolving deltas:  88% (281/318)Resolving deltas:  89% (284/318)Resolving deltas:  90% (287/318)Resolving deltas:  91% (290/318)Resolving deltas:  92% (293/318)Resolving deltas:  93% (296/318)Resolving deltas:  94% (299/318)Resolving deltas:  95% (303/318)Resolving deltas:  96% (306/318)Resolving deltas:  97% (309/318)Resolving deltas:  98% (312/318)Resolving deltas:  99% (315/318)Resolving deltas: 100% (318/318)Resolving deltas: 100% (318/318), done.
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ cd reqtainer-src/
+]0;lden0031@fit2109s2: ~/reqtainer-src[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-src[00m$ git log --oneline -1
+[?1h=[33mdf93a0e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge branch 'fix/docke[m [33m[m[33m[m[1;36m[m[33m[m[1;32m[m[33m[m[1;31m[m[33m[m[1;31m[m[33m[mrfile-generation' into 'master'[m
+[K[?1l>]0;lden0031@fit2109s2: ~/reqtainer-src[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-src[00m$ cd ~
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ mkdir reqtainer-clean
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ git [K[K[K[Kgit -C reqtainer-src archive master | tar -x -C reqtainer-clean
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ cd reqtainer-clean
+]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ ls
+Dockerfile  pytest.ini  requirements.txt  [0m[01;34mscripts[0m  [01;34mtests[0m
+[01;34mdocs[0m        README.md   [01;34mscenario[0m          [01;34msrc[0m
+]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ python3.12 -m e[Kvenv .venv
+]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ source .venv/bin/activate
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ python -m pip isntall [K[K[K[K[K[K[Knstall -r requirements.txt 
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ bash scripts/demo.sh 
+Working on a copy of scenario/ in demo-output/scenario
+
+========== 1. ReqTainer report (README + Python imports) ==========
+------- README REQUIREMENTS -------
+Listing system packages from README...
+Found: file (1 found)
+
+Python version: 3.12
+
+------- PYTHON PACKAGES -------
+Listing and comparing imports...
+Scanned 7 Python file(s) in /srv/home/lden0031/reqtainer-clean/demo-output/scenario
+  orjson  <- media_catalog/export.py:11
+  PIL  <- media_catalog/images.py:9, tests/test_catalog.py:10
+  pydantic  <- media_catalog/validation.py:5, tests/test_catalog.py:11
+  pytest [test only]  <- tests/test_catalog.py:9
+  rich  <- media_catalog/__main__.py:9
+Declared in: /srv/home/lden0031/reqtainer-clean/demo-output/scenario/requirements.txt, /srv/home/lden0031/reqtainer-clean/demo-output/scenario/pyproject.toml
+Missing (imported but not declared):
+  orjson  first used at media_catalog/export.py:11
+  PIL  first used at media_catalog/images.py:9
+  pydantic  first used at media_catalog/validation.py:5
+  pytest [test only]  first used at tests/test_catalog.py:9
+Possibly unused (declared but never imported):
+  Pillow  (requirements.txt)
+  requests  (requirements.txt)
+  colorama  (requirements.txt)
+Note: Import names are compared with declared package names as-is; a package whose import name differs (e.g. yaml / PyYAML) can appear as both missing and possibly unused.
+warning: rich is declared differently: rich>=13.0 (requirements.txt:2) vs rich>=12.0 (pyproject.toml); using rich>=13.0
+(exit code 1: 1 means missing dependencies were found)
+
+========== 2. Compare the analysis with scenario/expected.json ==========
+  files_scanned    matches
+  external         matches
+  used             matches
+  missing          matches
+  possibly_unused  matches
+  warnings         matches
+  note             matches
+  local_modules    matches
+  All compared fields match expected.json (repo and declared_sources are path-dependent and not compared).
+
+========== 3. Generate requirements.txt ==========
+Attempting to generate requirements.txt...
+Wrote /srv/home/lden0031/reqtainer-clean/demo-output/scenario/requirements.txt
+warning: rich is declared differently: rich>=13.0 (requirements.txt:2) vs rich>=12.0 (pyproject.toml); using rich>=13.0
+
+--- before (scenario/requirements.txt) ---
+Pillow
+rich>=13.0
+requests
+colorama
+--- after (generated) ---
+# Generated by ReqTainer from the repository's imports.
+# Packages without a version were not declared before; versions are not pinned.
+orjson
+PIL
+pydantic
+rich>=13.0
+
+# used only by tests (rerun with --include-tests to list them above):
+# pytest
+
+# possibly unused (declared but never imported; review before deleting):
+# Pillow  (requirements.txt)
+# requests  (requirements.txt)
+# colorama  (requirements.txt)
+
+========== 4. Generate Dockerfile ==========
+Python run command found.
+README Python version: 3.12
+Generating Dockerfile at root of /srv/home/lden0031/reqtainer-clean/demo-output/scenario
+Dockerfile generated.
+
+--- before (scenario/Dockerfile) ---
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY requirements.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY media_catalog/ ./media_catalog/
+COPY samples/ ./samples/
+CMD ["python", "-m", "media_catalog", "--input", "samples", "--output", "output"]
+--- after (generated) ---
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    file \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN python -m pip install -r requirements.txt
+
+COPY . .
+
+CMD ["python", "-m", "media_catalog", "--input", "samples", "--output", "output"]
+
+========== 5. Known limitation (case C03) ==========
+The generated requirements.txt contains "PIL". PIL is the import name of the
+Pillow package; ReqTainer works offline and has no import-to-package mapping,
+so it reports PIL as missing and Pillow as possibly unused (see the note in
+the report). "PIL" is not installable: change it to "Pillow" before building.
+This is limitation C03 in docs/scenario.md; the build and run with that fix
+are recorded in docs/reqtainer-log.md.
+
+========== Done ==========
+Generated files: demo-output/scenario/requirements.txt and demo-output/scenario/Dockerfile
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ echo "DEMO EXIT $?"
+DEMO EXIT 0
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ bash scripts/test.sh 
+Installing pytest...
+Running pytest...
+[1m=========================== test session starts ============================[0m
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /srv/home/lden0031/reqtainer-clean
+configfile: pytest.ini
+testpaths: tests
+[1mcollecting ... [0m[1mcollected 117 items                                                        [0m
+
+tests/test_cli.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m                                        [  9%][0m
+tests/test_declared.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                          [ 26%][0m
+tests/test_expected_outputs.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                 [ 44%][0m
+tests/test_failure_cases.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                           [ 56%][0m
+tests/test_reconcile.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                      [ 62%][0m
+tests/test_scanner_rules.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m                  [ 82%][0m
+tests/test_visitor.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                          [100%][0m
+
+[32m====================== [32m[1m115 passed[0m, [33m2 skipped[0m[32m in 3.10s[0m[32m ======================[0m
+PASS  no arguments -> exit 2
+PASS  --help lists commands
+PASS  -h lists commands
+PASS  unknown command -> exit 2
+PASS  file path as command -> exit 2
+PASS  --report without repo -> exit 2
+PASS  --generate-reqs without repo -> exit 2
+PASS  --generate-docker without repo -> exit 2
+PASS  repo doesn't exist -> exit 2
+PASS  Extract package from apt-get install
+PASS  Extract package from apt install
+PASS  Extract package with sudo prefix
+PASS  Exclude flags from package extraction
+PASS  Extract packages from multiline install
+PASS  Deduplicate packages with original order
+PASS  Ignore trailing after packages
+PASS  Ignore packages outside code blocks
+PASS  Omit package installation if no packages
+PASS  Omit package installation if no README
+PASS  Extract Python version
+PASS  Extract first Python version found
+PASS  Ignore non Python 3.x versions
+PASS  Use version 3.12 default if unfound
+PASS  Use version 3.12 default if no README
+PASS  Extract run command as single word
+PASS  Extract run command of multiple words
+PASS  Comment out run command if unfound
+PASS  Comment out run command if ambiguous
+PASS  Ignore venv/pip install/pytest as run command
+PASS  Refuse existing Dockerfile overwrite
+PASS  Force Dockerfile overwrite (--force)
+PASS  Force Dockerfile overwrite (-f)
+PASS  Dockerfile generator reports write failure
+PASS  Call Python side to create requirements.txt
+PASS  Refuse existing requirements.txt overwrite
+PASS  Force requirements.txt overwrite (--force)
+PASS  Force requirements.txt overwrite (-f)
+PASS  requirements.txt generator reports write failure
+PASS  Report contains correct sections
+PASS  Report contains packages found
+PASS  Report contains version found
+PASS  Report states unknown version (unfound)
+PASS  Report states unknown version (no README)
+
+Bash tests: 43 passed, 0 failed
+All tests passed.
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ echo "TEST ECHO [K[K[K[K[KEXIT $?"
+TEST EXIT 0
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ docker image is python[K[K[K[K[K[K[K[K[Kls python
+                                                        [1m[106m[30mi[0m[0m [96mInfo → [0m[0m [38;5;0m[48;5;14m U [0m In Use
+[39m[1mIMAGE[0m   [39m[1mID[0m             [39m[1mDISK USAGE[0m   [39m[1mCONTENT SIZE[0m   [39m[1mEXTRA[0m
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ time bu[K[Kdocker build --no-cha[K[Kace[Khe - t reqtainer .
+[1A[1B[0G[?25l[+] Building 0.0s (0/1)                                      docker:default
+[?25h[1A[0G[?25l[+] Building 0.2s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    0.2s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.3s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    0.3s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.5s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    0.5s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.6s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    0.6s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.8s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    0.8s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.9s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    0.9s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.1s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    1.1s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.2s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    1.2s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.4s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    1.4s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.5s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    1.5s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.7s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    1.7s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.8s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    1.8s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.0s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    2.0s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.1s (1/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.1s (2/2)                                      docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.2s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.1s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 2.4s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.2s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 2.4s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.2s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf2 0B / 248B  0.2s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 2.5s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.4s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0c 0B / 12.12MB  0.3s
+ => => sha256:37fb86c2a767b88d500c6872195f88078f64765fe0 0B / 29.86MB  0.3s
+ => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0 0B / 1.29MB  0.3s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 2.7s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.5s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0c 0B / 12.12MB  0.5s
+ => => sha256:37fb86c2a767b88d500c6872195f88078f64765fe0 0B / 29.86MB  0.4s
+ => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0 0B / 1.29MB  0.4s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 2.8s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.6s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m => => sha256:37fb86c2a767b88d500c6872195f88078f64765fe0 0B / 29.86MB  0.5s
+ => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0 0B / 1.29MB  0.5s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.0s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.8s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m => => sha256:37fb86c2a767b88d500c6872195f88078f64765fe0 0B / 29.86MB  0.7s
+[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.1s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  0.9s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.2s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.1s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.2s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.4s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.2s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.3s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.5s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.4s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.5s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.7s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.5s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.6s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.8s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.7s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.8s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.9s (5/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.8s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.1s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  1.9s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.2s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.2s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.1s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.3s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.4s (5/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.2s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.5s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.3s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.2s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.7s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.5s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.3s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.8s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.6s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.5s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.0s (4/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.8s
+[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.6s
+[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.1s (5/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.3s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                0.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.4s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.6s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                0.5s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.7s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                0.6s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.9s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                0.8s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.0s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                0.9s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.2s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                1.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.3s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                1.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.5s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                1.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.6s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                1.5s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.7s (7/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m => [4/6] RUN python -m pip install -r requirements.txt                1.6s
+[2m => => # WARNING: Running pip as the 'root' user can result in broken permi
+[0m[2m => => # ssions and conflicting behaviour with the system package manager, 
+[0m[2m => => # possibly rendering your system unusable. It is recommended to use 
+[0m[2m => => # a virtual environment instead: https://pip.pypa.io/warnings/venv. 
+[0m[2m => => # Use the --root-user-action option if you know what you are doing a
+[0m[2m => => # nd want to suppress this warning.                                 
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.9s (8/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+                                                                            
+[6A[0G[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.1s (9/10)                                     docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m => [6/6] RUN chmod +x src/reqtainer.sh                                0.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.2s (10/10)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.4s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 0.2s
+ => => exporting layers                                                0.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.5s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 0.3s
+ => => exporting layers                                                0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.7s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 0.4s
+[34m => => exporting layers                                                0.4s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.8s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 0.6s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 0.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.0s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 0.8s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.1s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 0.9s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 0.5s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.3s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 1.1s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 0.6s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.4s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 1.2s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 0.8s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.6s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 1.4s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 0.9s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.7s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 1.5s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 1.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.9s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 1.7s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 1.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.0s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 1.8s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 1.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.2s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.0s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 1.5s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.3s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.1s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 1.7s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.5s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.3s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 1.8s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.6s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.4s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 2.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.8s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.6s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 2.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.9s (10/11)                                    docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.7s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m => => unpacking to docker.io/library/reqtainer:latest                 2.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.0s (10/11)                                   docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m => exporting to image                                                 2.8s
+[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m[34m => => unpacking to docker.io/library/reqtainer:latest                 2.3s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.1s (11/11) FINISHED                          docker:default
+[34m => [internal] load build definition from Dockerfile                   0.0s
+[0m[34m => => transferring dockerfile: 292B                                   0.0s
+[0m[34m => [internal] load metadata for docker.io/library/python:3.12-slim    2.1s
+[0m[34m => [internal] load .dockerignore                                      0.0s
+[0m[34m => => transferring context: 252B                                      0.0s
+[0m[34m => [1/6] FROM docker.io/library/python:3.12-slim@sha256:4840d514c583  2.9s
+[0m[34m => => resolve docker.io/library/python:3.12-slim@sha256:4840d514c583  0.0s
+[0m[34m => => sha256:05e0eee5572e9c9f50408a2132590133b830a668a1c 248B / 248B  0.2s
+[0m[34m => => sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4 12.12MB / 12.12MB  0.6s
+[0m[34m => => sha256:37fb86c2a767b88d500c6872195f88078f647 29.86MB / 29.86MB  0.8s
+[0m[34m => => sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba 1.29MB / 1.29MB  0.7s
+[0m[34m => => extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2  0.9s
+[0m[34m => => extracting sha256:68bced9e0afa4479df17c3646e27c7c7e9ce9ba70c0e  0.4s
+[0m[34m => => extracting sha256:2dc99d2d0a39fce31e37615eb4c932e16dcc4c2b0ce9  0.7s
+[0m[34m => => extracting sha256:05e0eee5572e9c9f50408a2132590133b830a668a1cf  0.0s
+[0m[34m => [internal] load build context                                      0.0s
+[0m[34m => => transferring context: 100.14kB                                  0.0s
+[0m[34m => [2/6] WORKDIR /app                                                 0.0s
+[0m[34m => [3/6] COPY requirements.txt .                                      0.0s
+[0m[34m => [4/6] RUN python -m pip install -r requirements.txt                1.8s
+[0m[34m => [5/6] COPY . .                                                     0.0s
+[0m[34m => [6/6] RUN chmod +x src/reqtainer.sh                                0.3s
+[0m[34m => exporting to image                                                 2.8s
+[0m[34m => => exporting layers                                                0.4s
+[0m[34m => => exporting manifest sha256:fa726a3d13280adcb87fbf56443df38b3ba8  0.0s
+[0m[34m => => exporting config sha256:c0dfb9903f12e35c4d07276936d3a1068a53e6  0.0s
+[0m[34m => => exporting attestation manifest sha256:baa864a4d1e26aebd7777099  0.0s
+[0m[34m => => exporting manifest list sha256:5c8ea6732e849422dd749528846a4ba  0.0s
+[0m[34m => => naming to docker.io/library/reqtainer:latest                    0.0s
+[0m[34m => => unpacking to docker.io/library/reqtainer:latest                 2.3s
+[0m[?25h
+real	0m10.266s
+user	0m0.251s
+sys	0m0.203s
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ docker run --rm rq[Keqtainer | he ad [K[K[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K
+[K[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K[K[K[K
+ReqTainer is an offline tool with three core features:
+  -Python dependency analysis
+  -Linux dependency extraction (from README)
+  -Generation of requirements.txt/Dockerfile
+
+Commands:
+  --help | -h
+      Displays this help message.
+  --report <repo>
+      Reports found Python dependencies and Linux packages in <repo>.
+  --generate-reqs <repo> [--force | -f]
+      Generates a requirements.txt, placing it in <repo>.
+      Python package dependencies are identified from <repo>.
+      Prompt for overwriting required if requirements.txt already exists, unless forced.
+  --generate-docker <repo> [--force | -f]
+      Generates a Dockerfile, placing it in <repo>.
+      Includes instructions for installing Linux packages, extracted from a README in the root of <repo>.
+      Prompt for overwriting required if Dockerfile already exists, unless forced.
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ dockr[Ker run --rm --entrypoint b ash reqtainer scripts/demo.sh > /dev/null
+Listing system packages from README...
+Listing and comparing imports...
+warning: rich is declared differently: rich>=13.0 (requirements.txt:2) vs rich>=12.0 (pyproject.toml); using rich>=13.0
+Attempting to generate requirements.txt...
+warning: rich is declared differently: rich>=13.0 (requirements.txt:2) vs rich>=12.0 (pyproject.toml); using rich>=13.0
+Python run command found.
+README Python version: 3.12
+Generating Dockerfile at root of /app/demo-output/scenario
+Dockerfile generated.
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ echo "DE[KOCKER DEMP E[K[K[KO EXIT $?"
+DOCKER DEMO EXIT 0
+(.venv) ]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ deactivate 
+]0;lden0031@fit2109s2: ~/reqtainer-clean[01;32mlden0031@fit2109s2[00m:[01;34m~/reqtainer-clean[00m$ cd ~
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ rm -rf reqtainer-clean/
+]0;lden0031@fit2109s2: ~[01;32mlden0031@fit2109s2[00m:[01;34m~[00m$ exit
+exit
+
+Script done on 2026-11-08 13:47:20+11:00 [COMMAND_EXIT_CODE="0"]
