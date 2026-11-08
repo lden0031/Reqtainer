@@ -203,7 +203,11 @@ with the same end condition. See `docs/baseline-log.md`,
 Each method was run once, by the same person, and the ReqTainer run came
 second, when the scenario's problems were already known. The numbers show
 the size of the difference on this scenario, not a stable speed-up; see the
-limits in `docs/reqtainer-log.md`.
+limits in `docs/reqtainer-log.md`. The baseline's 41 min 37 s includes about
+five minutes lost when the README was pasted into a logging command by
+mistake and the recording had to be restarted (see `docs/baseline-log.md`). The
+ReqTainer run needed one manual fix: the first Docker build failed on the
+generated `PIL` line, which was changed to `Pillow` (case C03).
 
 ## FIT2109 techniques
 
